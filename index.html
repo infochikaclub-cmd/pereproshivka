@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Медитации · Перепрошивка</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070312">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#070312; --card:#150c2a; --text:#f3e8ff; --muted:#9a8fb5;
+    --violet:#a78bfa; --cyan:#67e8f9; --line:rgba(167,139,250,.22);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%;
+    background:
+      radial-gradient(90% 60% at 50% 0%, #1b0f3a 0%, transparent 60%),
+      radial-gradient(70% 50% at 90% 40%, rgba(103,232,249,.06) 0%, transparent 70%),
+      var(--bg);
+    color:var(--text);font-family:"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 18px 44px}
+  .kicker{text-align:center;letter-spacing:.42em;font-size:12px;color:var(--violet);
+    margin:6px 0 4px;text-shadow:0 0 18px rgba(167,139,250,.55)}
+  .hello{text-align:center;font-family:Georgia,serif;font-size:17px;color:#d9cdf0;margin:0 0 14px}
+  .hero{position:relative;border-radius:28px;overflow:hidden;
+    box-shadow:0 0 60px rgba(103,232,249,.12), 0 0 90px rgba(167,139,250,.12)}
+  .hero img{display:block;width:100%;height:auto}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(7,3,18,.55) 82%, var(--bg) 100%)}
+  .quote{margin:16px 10px 18px;text-align:center;font-family:Georgia,serif;font-style:italic;
+    font-size:14px;line-height:1.7;color:#b9abd4}
+  .now{display:flex;justify-content:center;margin:0 0 12px}
+  .chip{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);
+    border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:6px 14px;
+    background:rgba(103,232,249,.06)}
+  .chip button{border:0;background:none;color:var(--violet);font:inherit;letter-spacing:inherit;
+    text-transform:inherit;cursor:pointer;margin-left:10px;text-decoration:underline}
+  .tabs{display:flex;gap:10px;margin:0 0 14px}
+  .tab{flex:1;padding:11px 0;border-radius:999px;border:1px solid var(--line);
+    background:rgba(21,12,42,.55);color:var(--muted);font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;cursor:pointer;transition:.25s;font-family:inherit}
+  .tab.on{color:var(--text);border-color:rgba(167,139,250,.8);
+    background:linear-gradient(180deg,rgba(167,139,250,.22),rgba(103,232,249,.08));
+    box-shadow:0 0 24px rgba(167,139,250,.28)}
+  .player{border-radius:28px;padding:18px 18px 16px;
+    background:linear-gradient(160deg,rgba(27,16,53,.92),rgba(15,8,32,.92));
+    border:1px solid rgba(167,139,250,.28);
+    box-shadow:0 0 46px rgba(103,232,249,.10), inset 0 1px 0 rgba(255,255,255,.04)}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .tag{font-size:10px;letter-spacing:.24em;color:var(--cyan);text-transform:uppercase}
+  .dur{font-size:12px;color:var(--muted)}
+  .main{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
+  .name{font-family:Georgia,serif;font-size:23px;line-height:1.25}
+  .sub{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+  .play{width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;flex:0 0 64px;
+    background:linear-gradient(145deg,#8b5cf6,#4f7cff 55%,#67e8f9);
+    box-shadow:0 0 28px rgba(139,92,246,.55), 0 0 46px rgba(103,232,249,.25);
+    display:grid;place-items:center;transition:.2s}
+  .play:active{transform:scale(.96)}
+  .play svg{width:24px;height:24px;fill:#fff}
+  .bar{margin-top:16px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#67e8f9)}
+  .time{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+  .done{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
+  .linkbtn{border:0;background:none;color:var(--violet);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+  .branch{margin-top:18px;border-radius:24px;padding:16px 18px;
+    background:rgba(21,12,42,.72);border:1px solid var(--line)}
+  .branch .top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.08em}
+  .dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .dots span{width:12px;height:12px;border-radius:50%;border:1px solid rgba(167,139,250,.5);transition:.3s}
+  .dots span.on{background:linear-gradient(145deg,#a78bfa,#67e8f9);border-color:transparent;
+    box-shadow:0 0 12px rgba(167,139,250,.75)}
+  .remind{display:none;margin-top:14px;border-radius:22px;padding:14px 16px;
+    background:linear-gradient(160deg,rgba(103,232,249,.10),rgba(167,139,250,.08));
+    border:1px solid rgba(103,232,249,.28);font-size:13px;line-height:1.5;color:#d9cdf0}
+  .remind.show{display:block}
+  .remind .btns{display:flex;gap:10px;margin-top:10px}
+  .remind button{flex:1;padding:10px;border-radius:12px;border:1px solid rgba(103,232,249,.4);
+    background:rgba(7,3,18,.4);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+  .card{margin-top:16px;border-radius:24px;padding:18px;
+    background:rgba(21,12,42,.72);border:1px solid var(--line)}
+  .card h3{margin:0 0 6px;font-size:14px;letter-spacing:.12em;font-weight:500;color:var(--cyan)}
+  .card p{margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--muted)}
+  .field{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px;color:var(--muted)}
+  .field label{flex:0 0 96px}
+  .field input[type=range]{flex:1;accent-color:var(--violet)}
+  .field input[type=number]{width:78px;background:#0d061d;border:1px solid var(--line);color:var(--text);
+    padding:7px 8px;border-radius:10px;font-family:inherit;font-size:13px}
+  .val{width:26px;text-align:right;color:var(--text)}
+  .save{width:100%;margin-top:12px;padding:12px;border-radius:14px;
+    border:1px solid rgba(167,139,250,.45);background:rgba(167,139,250,.10);
+    color:var(--text);font-family:inherit;letter-spacing:.14em;text-transform:uppercase;
+    font-size:12px;cursor:pointer}
+  .log{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7;white-space:pre-wrap}
+  .mark{text-align:center;margin:26px 0 4px;color:var(--violet);font-size:20px;
+    text-shadow:0 0 18px rgba(167,139,250,.7)}
+  .foot{font-size:11px;color:#6f6488;line-height:1.6;text-align:center;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">МЕДИТАЦИИ</div>
+  <div class="hello" id="hello">Доброе утро</div>
+
+  <div class="hero">
+    <img src="hero.png" alt="">
+  </div>
+
+  <div class="quote">«Тишина — это не отсутствие звуков, а присутствие сознания.<br>Позволь себе раствориться в моменте здесь и сейчас.»</div>
+
+  <div class="now"><span class="chip" id="nowChip">сейчас: утро<button id="autoBtn">авто</button></span></div>
+
+  <div class="tabs">
+    <button class="tab on" id="tabMorning">Утро</button>
+    <button class="tab" id="tabEvening">Вечер</button>
+    <button class="tab" id="tabDay">День</button>
+  </div>
+
+  <div class="player">
+    <div class="row"><span class="tag" id="tag">Практика</span><span class="dur" id="dur">05:00</span></div>
+    <div class="main">
+      <div>
+        <div class="name" id="name">Утро. Настройка</div>
+        <div class="sub" id="sub">наушники · глаза закрыты</div>
+      </div>
+      <button class="play" id="play" aria-label="Играть">
+        <svg viewBox="0 0 24 24" id="icon"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="time"><span id="cur">00:00</span><span id="total">05:00</span></div>
+    <div class="done"><span id="doneLabel">сегодня ещё не было</span><button class="linkbtn" id="markDone">отметить сделанной</button></div>
+  </div>
+
+  <div class="branch">
+    <div class="top"><span>Ветка</span><span id="branchCount">0 / 21</span></div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="remind" id="remind">
+    <div id="remindText">Вечерняя практика ещё не сделана.</div>
+    <div class="btns">
+      <button id="icsBtn">Напомнить в календарь</button>
+      <button id="notifyBtn">Разрешить уведомления</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Закрыть кухню · 20:30</h3>
+    <p>Свет на кухне выключить. Зубы почистить. Стакан воды. Кухня не запрещена — она закрыта.</p>
+    <div class="field"><label>Вес, кг</label><input type="number" id="weight" step="0.1" placeholder="—"></div>
+    <div class="field"><label>Голод</label><input type="range" id="hunger" min="1" max="5" value="3"><span class="val" id="hungerV">3</span></div>
+    <div class="field"><label>Сон</label><input type="range" id="sleep" min="1" max="5" value="3"><span class="val" id="sleepV">3</span></div>
+    <div class="field"><label>Стресс</label><input type="range" id="stress" min="1" max="5" value="3"><span class="val" id="stressV">3</span></div>
+    <button class="save" id="save">Записать вечер</button>
+    <div class="log" id="log"></div>
+  </div>
+
+  <button class="save" id="installBtn" style="display:none;margin-top:16px">Установить на телефон</button>
+  <div class="mark">✦</div>
+  <div class="foot">Утро — альфа 10 Гц. Вечер и день — тета 6 Гц.<br>Не заменяет врача. При головокружении — стоп.</div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const TRACKS = {
+    morning: "audio/morning.mp3",
+    evening: "audio/evening.mp3",
+    day: "audio/day.mp3"
+  };
+  const META = {
+    morning: { name: "Утро. Настройка", sub: "наушники · глаза закрыты", dur: "05:00", total: 300 },
+    evening: { name: "Вечер. Тепло", sub: "наушники · глаза закрыты", dur: "12:00", total: 720 },
+    day: { name: "День. Третий глаз", sub: "сидя · точка между бровями", dur: "05:00", total: 300 }
+  };
+  const PLAY = '<path d="M8 5v14l11-7z"/>';
+  const PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+  let mode = "morning", audio = null, playing = false, isAuto = true;
+
+  const dkey = () => new Date().toISOString().slice(0, 10);
+  const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+
+  function doneMap() { return read("perep_done", {}); }
+  function isDone(m) { return !!(doneMap()[dkey()] || {})[m]; }
+  function mark(m) {
+    const all = doneMap();
+    all[dkey()] = Object.assign({}, all[dkey()] || {}, { [m]: true });
+    store("perep_done", all);
+    renderDone();
+  }
+  function doneDays() { return Object.keys(doneMap()).filter((d) => Object.keys(doneMap()[d] || {}).length).sort(); }
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function autoMode() {
+    const h = new Date().getHours();
+    if (h >= 5 && h < 11) return "morning";
+    if (h >= 11 && h < 18) return "day";
+    return "evening";
+  }
+  function hello() {
+    const h = new Date().getHours();
+    return h < 5 ? "Доброй ночи" : h < 11 ? "Доброе утро" : h < 18 ? "Добрый день" : "Добрый вечер";
+  }
+  function label(m) { return m === "morning" ? "утро" : m === "day" ? "день" : "вечер"; }
+
+  function setIcon(p) {
+    $("icon").innerHTML = p ? PAUSE : PLAY;
+    $("play").setAttribute("aria-label", p ? "Пауза" : "Играть");
+  }
+
+  function reset() {
+    if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
+    playing = false;
+    setIcon(false);
+    $("fill").style.width = "0%";
+    $("cur").textContent = "00:00";
+  }
+
+  function setMode(m, auto) {
+    reset();
+    mode = m;
+    isAuto = auto !== false;
+    $("tabMorning").classList.toggle("on", m === "morning");
+    $("tabEvening").classList.toggle("on", m === "evening");
+    $("tabDay").classList.toggle("on", m === "day");
+    const meta = META[m];
+    $("name").textContent = meta.name;
+    $("sub").textContent = meta.sub;
+    $("dur").textContent = meta.dur;
+    $("total").textContent = meta.dur;
+    $("tag").textContent = isAuto ? "Сейчас" : "Практика";
+    $("nowChip").innerHTML = "сейчас: " + label(m) + (isAuto ? '<button id="autoBtn">авто</button>' : '<button id="autoBtn">вернуть авто</button>');
+    $("autoBtn").onclick = () => setMode(autoMode(), true);
+    renderDone();
+    renderRemind();
+  }
+
+  function ensureAudio() {
+    if (audio) return;
+    audio = new Audio(TRACKS[mode]);
+    audio.preload = "auto";
+    audio.addEventListener("timeupdate", () => {
+      const a = audio;
+      if (!a) return;
+      const d = (isFinite(a.duration) && a.duration > 0) ? a.duration : META[mode].total;
+      $("cur").textContent = fmt(a.currentTime);
+      $("fill").style.width = Math.min(100, (a.currentTime / d) * 100) + "%";
+    });
+    audio.addEventListener("ended", () => {
+      playing = false; setIcon(false);
+      $("fill").style.width = "100%";
+      mark(mode);
+    });
+  }
+
+  function toggle() {
+    ensureAudio();
+    if (playing) { audio.pause(); playing = false; setIcon(false); return; }
+    audio.play().then(() => { playing = true; setIcon(true); })
+      .catch(() => { $("sub").textContent = "нажмите ещё раз"; });
+  }
+
+  function renderDone() {
+    const d = isDone(mode);
+    $("doneLabel").textContent = d ? "сделано сегодня" : "сегодня ещё не было";
+    $("markDone").textContent = d ? "снять отметку" : "отметить сделанной";
+    const days = doneDays();
+    $("branchCount").textContent = Math.min(days.length, 21) + " / 21";
+    const dots = $("dots");
+    if (!dots.children.length) {
+      for (let i = 0; i < 21; i++) dots.appendChild(document.createElement("span"));
+    }
+    [...dots.children].forEach((s, i) => s.classList.toggle("on", i < Math.min(days.length, 21)));
+  }
+
+  function due() {
+    const h = new Date().getHours();
+    if (h >= 5 && h < 11 && !isDone("morning")) return "morning";
+    if (h >= 18 && h < 24 && !isDone("evening")) return "evening";
+    if (h >= 11 && h < 18 && !isDone("day")) return "day";
+    return null;
+  }
+
+  function renderRemind() {
+    const d = due();
+    const box = $("remind");
+    if (!d) { box.classList.remove("show"); return; }
+    box.classList.add("show");
+    $("remindText").textContent = (d === "morning" ? "Утренняя" : d === "day" ? "Дневная" : "Вечерняя") + " практика ещё не сделана. Пять минут — и ветка сдвинется.";
+  }
+
+  function ics() {
+    const pad = (n) => String(n).padStart(2, "0");
+    const dt = new Date(); dt.setDate(dt.getDate() + 1);
+    const d = dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate());
+    const icsText = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pereproshivka//Meditations//RU",
+      "BEGIN:VEVENT", "UID:morning-" + d + "@perep", "DTSTAMP:" + d + "T000000Z",
+      "DTSTART:" + d + "T080000", "DURATION:PT5M", "RRULE:FREQ=DAILY;COUNT=21",
+      "SUMMARY:Утро. Настройка", "DESCRIPTION:5 минут: дыхание, благодарность, вопросы.",
+      "END:VEVENT",
+      "BEGIN:VEVENT", "UID:evening-" + d + "@perep", "DTSTAMP:" + d + "T000000Z",
+      "DTSTART:" + d + "T210000", "DURATION:PT12M", "RRULE:FREQ=DAILY;COUNT=21",
+      "SUMMARY:Вечер. Тепло", "DESCRIPTION:12 минут: благодарность, тело, образ.",
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "pereproshivka-21.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  function notify() {
+    if (!("Notification" in window)) { $("notifyBtn").textContent = "нет поддержки"; return; }
+    Notification.requestPermission().then((p) => {
+      $("notifyBtn").textContent = p === "granted" ? "уведомления включены" : "не разрешено";
+      if (p === "granted") {
+        const d = due();
+        if (d) new Notification("Перепрошивка", { body: "Пора на " + (d === "morning" ? "утреннюю" : d === "day" ? "дневную" : "вечернюю") + " практику." });
+      }
+    });
+  }
+
+  $("tabMorning").onclick = () => setMode("morning", false);
+  $("tabEvening").onclick = () => setMode("evening", false);
+  $("tabDay").onclick = () => setMode("day", false);
+  $("play").onclick = toggle;
+  $("markDone").onclick = () => {
+    if (isDone(mode)) { const all = doneMap(); if (all[dkey()]) delete all[dkey()][mode]; store("perep_done", all); renderDone(); }
+    else mark(mode);
+  };
+  $("icsBtn").onclick = ics;
+  $("notifyBtn").onclick = notify;
+
+  ["hunger", "sleep", "stress"].forEach((id) => {
+    const el = $(id);
+    el.oninput = () => { $(id + "V").textContent = el.value; };
+  });
+
+  function renderLog() {
+    const rows = read("perep_log", []);
+    $("log").textContent = rows.length ? rows.slice(-7).reverse().map((r) =>
+      r.d + " · вес " + (r.w || "—") + " · голод " + r.h + " · сон " + r.s + " · стресс " + r.st
+    ).join("\n") : "";
+  }
+  $("save").onclick = () => {
+    const rows = read("perep_log", []);
+    rows.push({ d: new Date().toLocaleDateString("ru-RU"), w: $("weight").value, h: $("hunger").value, s: $("sleep").value, st: $("stress").value });
+    store("perep_log", rows.slice(-60));
+    renderLog();
+    $("log").textContent += "\nзаписано.";
+  };
+
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    $("installBtn").style.display = "block";
+  });
+  $("installBtn").onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch (e) {}
+    deferredPrompt = null;
+    $("installBtn").style.display = "none";
+  };
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
+  $("hello").textContent = hello();
+  setMode(autoMode(), true);
+  renderLog();
+})();
+</script>
+</body>
+</html>

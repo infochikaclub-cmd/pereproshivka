@@ -1,0 +1,16 @@
+{
+  "name": "Перепрошивка · Медитации",
+  "short_name": "Перепрошивка",
+  "description": "Утро, день и вечер: дыхание, благодарность, тело",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070312",
+  "theme_color": "#070312",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
