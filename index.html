@@ -242,21 +242,21 @@
   </details>
 
   <div class="battery fadein">
-    <div class="top"><span>Батарея · 21 день</span><span id="branchCount">0 / 21</span></div>
+    <div class="top"><span>Вернуть заряд · 21 день</span><span id="branchCount">0 / 21</span></div>
     <div class="cells" id="cells"></div>
     <div class="battnote">один день — одна зарядка. пропустила — ничего страшного, продолжай.</div>
   </div>
 
   <div class="lib fadein">
     <div class="libtitle">Ещё настройки</div>
-    <button class="librow" data-mode="energy"><span><b>Батарея 100%</b><small>6:31 · возврат энергии · с твоим голосом</small></span><span class="libplay">▶</span></button>
-    <button class="librow soon" data-mode="cord"><span><b>Забыть устройство</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
+    <button class="librow" data-mode="energy"><span><b>Вернуть заряд</b><small>7:09 · собери свою энергию · с твоим голосом</small></span><span class="libplay">▶</span></button>
+    <button class="librow soon" data-mode="cord"><span><b>Закрыть лишние вкладки</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
     <button class="librow soon" data-mode="cleanse"><span><b>Удалить старые программы</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
     <button class="librow soon" data-mode="forgive"><span><b>Очистить историю</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
   </div>
 
   <div class="mark">✦</div>
-  <div class="foot">Утро и день — альфа 10 Гц · 528 Гц. Батарея — тета 6 Гц · 417 Гц.<br>Не заменяет врача. При головокружении — стоп.</div>
+  <div class="foot">Утро и день — альфа 10 Гц · 528 Гц. Вернуть заряд — тета 6 Гц · 417 Гц.<br>Не заменяет врача. При головокружении — стоп.</div>
 </div>
 
 <div class="shade" id="shade"></div>
@@ -282,13 +282,13 @@
     forgive: "audio/proshchenie.mp3"
   };
   const META = {
-    morning: { name: "Включение", sub: "утро · наушники · глаза закрыты", dur: "08:21", total: 501 },
-    evening: { name: "Отпустить день", sub: "засыпай под практику · наушники", dur: "06:42", total: 402 },
-    day: { name: "Перезагрузка", sub: "сидя · точка между бровями · пять минут", dur: "04:03", total: 243 },
-    energy: { name: "Батарея 100%", sub: "лёжа · возвращение своей силы · искры света", dur: "07:09", total: 429 },
-    cord: { name: "Забыть устройство", sub: "мягкий обрыв только лишних нитей", dur: "04:18", total: 258 },
-    cleanse: { name: "Удалить старые программы", sub: "четыре программы, которые больше не нужны", dur: "07:43", total: 463 },
-    forgive: { name: "Очистить историю", sub: "когда поднимается вина", dur: "04:06", total: 246 }
+    morning: { name: "Включение", sub: "Проснись, настройся на синергию с миром и начни день с себя.", dur: "08:21", total: 501 },
+    evening: { name: "Режим сна", sub: "Отпусти день. Пусть обновление начнётся.", dur: "06:42", total: 402 },
+    day: { name: "Перезагрузка", sub: "Несколько минут среди дня, чтобы выдохнуть и снова услышать себя.", dur: "04:03", total: 243 },
+    energy: { name: "Вернуть заряд", sub: "Собери свою энергию и вернись в свой центр.", dur: "07:09", total: 429 },
+    cord: { name: "Закрыть лишние вкладки", sub: "Отключи шум ленты и освободи место для себя.", dur: "04:18", total: 258 },
+    cleanse: { name: "Удалить старые программы", sub: "Отпусти убеждения, которые больше тебе не нужны.", dur: "07:43", total: 463 },
+    forgive: { name: "Очистить историю", sub: "Отпусти вину и освободи место для нового.", dur: "04:06", total: 246 }
   };
   const VOICE = { morning: true, day: true, energy: true, evening: true, cord: false, cleanse: false, forgive: false };
   const QUOTES = [
