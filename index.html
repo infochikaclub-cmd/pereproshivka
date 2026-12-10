@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ЧИКА · Настройки</title>
+<title>Настройки · ЧИКА</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#070312">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -33,13 +33,19 @@
   .gear:hover{color:var(--text);border-color:rgba(167,139,250,.6);
     box-shadow:0 0 18px rgba(167,139,250,.25)}
 
-  .kicker{text-align:center;letter-spacing:.34em;font-size:14px;color:var(--violet);
-    font-family:var(--head);margin:8px 0 6px;text-shadow:0 0 22px rgba(167,139,250,.65);
-    animation:kickerglow 5s ease-in-out infinite}
-  @keyframes kickerglow{0%,100%{text-shadow:0 0 20px rgba(167,139,250,.6)}
-    50%{text-shadow:0 0 34px rgba(167,139,250,.95),0 0 64px rgba(103,232,249,.4)}}
-  .hello{text-align:center;font-family:var(--head);font-size:24px;color:#efe4ff;margin:0 0 16px;
-    letter-spacing:.06em}
+  .brand{text-align:center;letter-spacing:.5em;font-size:26px;color:#efe4ff;
+    font-family:var(--head);margin:10px 0 4px;padding-left:.5em;
+    background:linear-gradient(100deg,#d9c6ff 0%,#a78bfa 40%,#67e8f9 80%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 20px rgba(167,139,250,.45));
+    animation:brandglow 6s ease-in-out infinite}
+  @keyframes brandglow{0%,100%{filter:drop-shadow(0 0 16px rgba(167,139,250,.35))}
+    50%{filter:drop-shadow(0 0 30px rgba(167,139,250,.7)) drop-shadow(0 0 50px rgba(103,232,249,.25))}}
+  .hello{text-align:center;font-family:var(--head);font-size:19px;margin:0 0 18px;
+    letter-spacing:.1em;
+    background:linear-gradient(100deg,#c9b3ff 0%,#8fd4ff 45%,#ffd9a0 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 14px rgba(167,139,250,.30))}
 
   .hero{position:relative;border-radius:28px;overflow:hidden;
     box-shadow:0 0 60px rgba(103,232,249,.12), 0 0 90px rgba(167,139,250,.12)}
@@ -60,23 +66,34 @@
     transition:opacity .9s ease, transform .9s ease}
   .quote.out{opacity:0;transform:translateY(8px)}
 
-  .now{display:flex;justify-content:center;margin:0 0 14px}
-  .chip{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);
-    border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:6px 14px;
-    background:rgba(103,232,249,.06)}
-  .chip button{border:0;background:none;color:var(--violet);font:inherit;letter-spacing:inherit;
-    text-transform:inherit;cursor:pointer;margin-left:10px;text-decoration:underline}
+  .now{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 0 16px}
+  .nowword{font-family:var(--head);font-size:18px;letter-spacing:.28em;text-transform:uppercase;
+    padding-left:.28em;
+    background:linear-gradient(100deg,#c9b3ff,#8fd4ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 12px rgba(139,232,249,.35))}
+  .autoBtn{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(255,217,160,.4);border-radius:999px;padding:5px 13px;
+    background:rgba(255,217,160,.06);cursor:pointer;font-family:inherit;transition:.25s}
+  .autoBtn:hover{background:rgba(255,217,160,.14);box-shadow:0 0 14px rgba(255,217,160,.25)}
 
-  .player{border-radius:30px;padding:22px 20px 20px;text-align:center;
+  .player{position:relative;border-radius:30px;padding:22px 20px 20px;text-align:center;overflow:hidden;
     background:linear-gradient(160deg,rgba(27,16,53,.92),rgba(15,8,32,.92));
     border:1px solid rgba(167,139,250,.28);
     box-shadow:0 0 46px rgba(103,232,249,.10), inset 0 1px 0 rgba(255,255,255,.04)}
+  .player::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(80% 60% at 85% 0%,rgba(240,166,255,.10) 0%,transparent 60%),
+               radial-gradient(70% 55% at 10% 100%,rgba(255,217,160,.08) 0%,transparent 60%);
+    animation:playerhue 14s ease-in-out infinite}
+  @keyframes playerhue{0%,100%{opacity:.7}50%{opacity:1}}
   .player .row{display:flex;justify-content:space-between;align-items:center}
   .tag{font-size:10px;letter-spacing:.24em;color:var(--cyan);text-transform:uppercase}
   .dur{font-size:12px;color:var(--muted)}
   .name{font-family:var(--head);font-size:30px;line-height:1.2;margin-top:12px;letter-spacing:.04em;
     color:#efe4ff;text-shadow:0 0 26px rgba(167,139,250,.4)}
-  .sub{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em;min-height:16px}
+  .sub{font-size:12.5px;color:#b9a9d9;margin-top:6px;letter-spacing:.05em;min-height:16px}
+  .player.locked .playwrap{opacity:.55;filter:saturate(.4)}
+  .locknote{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 
   .playwrap{position:relative;width:120px;height:120px;margin:18px auto 8px}
   .halo{position:absolute;inset:0;border-radius:50%;
@@ -134,13 +151,18 @@
   .libtitle{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);padding:10px 0 4px}
   .librow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;
     padding:13px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);
-    font-family:inherit;text-align:left;cursor:pointer;transition:background .2s}
+    font-family:inherit;text-align:left;cursor:pointer;transition:.25s}
   .librow:active{background:rgba(167,139,250,.06)}
   .librow b{font-family:var(--head);font-size:17px;font-weight:400;display:block;letter-spacing:.03em}
-  .librow small{display:block;color:var(--muted);font-size:11px;margin-top:4px;letter-spacing:.04em}
-  .libplay{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
-    color:var(--cyan);border:1px solid rgba(103,232,249,.45);font-size:11px;transition:.25s}
-  .librow:active .libplay{background:rgba(103,232,249,.15)}
+  .librow small{display:block;color:var(--muted);font-size:11px;margin-top:4px;letter-spacing:.05em}
+  .libplay{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    color:#0a0618;border:none;font-size:12px;transition:.25s;
+    background:linear-gradient(145deg,#a78bfa,#67e8f9);
+    box-shadow:0 0 14px rgba(139,92,246,.45)}
+  .librow:active .libplay{transform:scale(.92)}
+  .librow.soon{opacity:.55;cursor:default}
+  .librow.soon .libplay{background:rgba(154,143,181,.18);color:var(--muted);
+    border:1px dashed rgba(154,143,181,.5);box-shadow:none;font-size:9px;letter-spacing:.06em}
 
   /* панель настроек */
   .shade{position:fixed;inset:0;background:rgba(4,2,10,.6);backdrop-filter:blur(3px);
@@ -154,11 +176,15 @@
   .panel h3{margin:0 0 4px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);
     font-weight:500;text-align:center}
   .panel .grip{width:44px;height:4px;border-radius:99px;background:rgba(255,255,255,.15);margin:0 auto 14px}
-  .setbtn{width:100%;margin-top:10px;padding:13px;border-radius:14px;text-align:left;
+  .setbtn{width:100%;margin-top:10px;padding:13px 15px;border-radius:14px;text-align:left;
     border:1px solid rgba(167,139,250,.35);background:rgba(167,139,250,.07);
-    color:var(--text);font-family:inherit;font-size:13px;cursor:pointer;transition:.2s}
+    color:var(--text);font-family:inherit;font-size:13px;cursor:pointer;transition:.25s;
+    display:flex;flex-direction:column;gap:3px}
+  .setbtn:hover{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.6);
+    box-shadow:0 0 16px rgba(167,139,250,.18)}
   .setbtn:active{background:rgba(167,139,250,.16)}
   .setbtn small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+  .setbtn .ico{color:var(--cyan);margin-right:8px}
   .panel .foot2{margin-top:16px;font-size:11px;color:#6f6488;line-height:1.6;text-align:center}
 
   .mark{text-align:center;margin:26px 0 4px;color:var(--violet);font-size:20px;
@@ -176,7 +202,7 @@
 
 <div class="wrap">
   <button class="gear" id="gearBtn" aria-label="Настройки">⚙</button>
-  <div class="kicker">ЧИКА · НАСТРОЙКИ</div>
+  <div class="brand">НАСТРОЙКИ</div>
   <div class="hello" id="hello">Доброе утро</div>
 
   <div class="hero fadein">
@@ -185,9 +211,9 @@
 
   <div class="quote" id="quote"></div>
 
-  <div class="now"><span class="chip" id="nowChip">сейчас: утро<button id="autoBtn">авто</button></span></div>
+  <div class="now"><span class="nowword" id="nowWord">Утро</span><button class="autoBtn" id="autoBtn">авто</button></div>
 
-  <div class="player fadein">
+  <div class="player fadein" id="player">
     <div class="row"><span class="tag" id="tag">Сейчас</span><span class="dur" id="dur">05:00</span></div>
     <div class="name" id="name">Включение</div>
     <div class="sub" id="sub">наушники · глаза закрыты</div>
@@ -198,6 +224,7 @@
         <svg viewBox="0 0 24 24" id="icon"><path d="M8 5v14l11-7z"/></svg>
       </button>
     </div>
+    <div class="locknote" id="locknote" style="display:none">✦ запишем голосом — совсем скоро</div>
     <div class="bar"><div class="fill" id="fill"></div></div>
     <div class="time"><span id="cur">00:00</span><span id="total">05:00</span></div>
     <div class="done"><span id="doneLabel">сегодня ещё не было</span><button class="linkbtn" id="markDone">отметить сделанной</button></div>
@@ -223,23 +250,23 @@
 
   <div class="lib fadein">
     <div class="libtitle">Ещё настройки</div>
-    <button class="librow" data-mode="energy"><span><b>Батарея 100%</b><small>6:31 · возврат энергии · голос Полины</small></span><span class="libplay">▶</span></button>
-    <button class="librow" data-mode="cord"><span><b>Забыть устройство</b><small>4:18 · обрыв связей · черновик</small></span><span class="libplay">▶</span></button>
-    <button class="librow" data-mode="cleanse"><span><b>Удалить старые программы</b><small>7:43 · 2–3 раза, не каждый вечер · черновик</small></span><span class="libplay">▶</span></button>
-    <button class="librow" data-mode="forgive"><span><b>Очистить историю</b><small>4:06 · когда поднимается вина · черновик</small></span><span class="libplay">▶</span></button>
+    <button class="librow" data-mode="energy"><span><b>Батарея 100%</b><small>6:31 · возврат энергии · с твоим голосом</small></span><span class="libplay">▶</span></button>
+    <button class="librow soon" data-mode="cord"><span><b>Забыть устройство</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
+    <button class="librow soon" data-mode="cleanse"><span><b>Удалить старые программы</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
+    <button class="librow soon" data-mode="forgive"><span><b>Очистить историю</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
   </div>
 
   <div class="mark">✦</div>
-  <div class="foot">Утро и день — альфа 10 Гц · 528 Гц. Вечер — тета 6 Гц.<br>Не заменяет врача. При головокружении — стоп.</div>
+  <div class="foot">Утро и день — альфа 10 Гц · 528 Гц. Батарея — тета 6 Гц · 417 Гц.<br>Не заменяет врача. При головокружении — стоп.</div>
 </div>
 
 <div class="shade" id="shade"></div>
 <div class="panel" id="panel">
   <div class="grip"></div>
   <h3>Настройки</h3>
-  <button class="setbtn" id="icsBtn">Напомнить в календарь<small>файл .ics на 21 день, утро и вечер</small></button>
-  <button class="setbtn" id="notifyBtn">Разрешить уведомления<small>браузерные, только если практика не сделана</small></button>
-  <button class="setbtn" id="installBtn" style="display:none">Установить на телефон<small>иконка на домашний экран</small></button>
+  <button class="setbtn" id="icsBtn"><span><span class="ico">◷</span>Напомнить в календарь</span><small>файл .ics на 21 день, утро и вечер</small></button>
+  <button class="setbtn" id="notifyBtn"><span><span class="ico">✦</span>Разрешить уведомления</span><small>браузерные, только если практика не сделана</small></button>
+  <button class="setbtn" id="installBtn" style="display:none"><span><span class="ico">⇩</span>Установить на телефон</span><small>иконка на домашний экран</small></button>
   <div class="foot2">Утро 5:00–11:00 · День 11:00–18:00 · Вечер после 18:00<br>Режим выбирается сам, всегда можно вернуть «авто».</div>
 </div>
 
@@ -256,14 +283,15 @@
     forgive: "audio/proshchenie.mp3"
   };
   const META = {
-    morning: { name: "Включение", sub: "наушники · глаза закрыты · голос Полины", dur: "07:34", total: 454 },
-    evening: { name: "Режим „Ночь“. Обновление", sub: "наушники · глаза закрыты", dur: "06:36", total: 396 },
-    day: { name: "Перезагрузка", sub: "сидя · точка между бровями · голос Полины", dur: "03:48", total: 228 },
-    energy: { name: "Батарея 100%", sub: "лёжа · вес тела на поверхности · голос Полины", dur: "06:31", total: 392 },
-    cord: { name: "Забыть устройство", sub: "лёжа · только те, с кем не по пути · черновик", dur: "04:18", total: 258 },
-    cleanse: { name: "Удалить старые программы", sub: "лёжа · жертва, покинутость, недостаточность, я сам · черновик", dur: "07:43", total: 463 },
-    forgive: { name: "Очистить историю", sub: "лёжа · когда поднимается вина · черновик", dur: "04:06", total: 246 }
+    morning: { name: "Включение", sub: "утро · наушники · глаза закрыты", dur: "07:34", total: 454 },
+    evening: { name: "Режим „Ночь“. Обновление", sub: "засыпай под практику · наушники", dur: "06:36", total: 396 },
+    day: { name: "Перезагрузка", sub: "сидя · точка между бровями · пять минут", dur: "03:48", total: 228 },
+    energy: { name: "Батарея 100%", sub: "лёжа · тело отдаёт вес · тёплая волна", dur: "06:31", total: 392 },
+    cord: { name: "Забыть устройство", sub: "мягкий обрыв только лишних нитей", dur: "04:18", total: 258 },
+    cleanse: { name: "Удалить старые программы", sub: "четыре программы, которые больше не нужны", dur: "07:43", total: 463 },
+    forgive: { name: "Очистить историю", sub: "когда поднимается вина", dur: "04:06", total: 246 }
   };
+  const VOICE = { morning: true, day: true, energy: true, evening: false, cord: false, cleanse: false, forgive: false };
   const QUOTES = [
     "«Тишина — это не отсутствие звуков, а присутствие сознания.»",
     "«Пять минут для себя — это не роскошь. Это зарядка.»",
@@ -397,12 +425,17 @@
     mode = m;
     isAuto = auto !== false;
     const meta = META[m];
+    const locked = !VOICE[m];
     $("name").textContent = meta.name;
-    $("sub").textContent = meta.sub;
+    $("sub").textContent = locked ? meta.sub : meta.sub;
     $("dur").textContent = meta.dur;
     $("total").textContent = meta.dur;
     $("tag").textContent = isAuto ? "Сейчас" : "Практика";
-    $("nowChip").innerHTML = "сейчас: " + label(m) + (isAuto ? '<button id="autoBtn">авто</button>' : '<button id="autoBtn">вернуть авто</button>');
+    $("player").classList.toggle("locked", locked);
+    $("locknote").style.display = locked ? "block" : "none";
+    const words = { morning: "Утро", day: "День", evening: "Вечер" };
+    $("nowWord").textContent = words[m] || meta.name;
+    $("autoBtn").textContent = isAuto ? "авто" : "вернуть авто";
     $("autoBtn").onclick = () => setMode(autoMode(), true);
     renderDone();
   }
@@ -427,6 +460,7 @@
   }
 
   function toggle() {
+    if (!VOICE[mode]) return;
     ensureAudio();
     if (playing) { audio.pause(); playing = false; setIcon(false); return; }
     audio.play().then(() => { playing = true; setIcon(true); })
@@ -460,9 +494,9 @@
   }
   function renderDue() {
     const d = due();
-    $("due").textContent = d && d !== mode
-      ? (d === "morning" ? "Утренняя" : d === "day" ? "Дневная" : "Вечерняя") + " практика ещё ждёт ✦"
-      : "";
+    if (!d || d === mode) { $("due").textContent = ""; return; }
+    if (!VOICE[d]) { $("due").textContent = (d === "evening" ? "Вечерняя" : "") + " практика — совсем скоро ✦"; return; }
+    $("due").textContent = (d === "morning" ? "Утренняя" : d === "day" ? "Дневная" : "Вечерняя") + " практика ещё ждёт ✦";
   }
 
   /* панель настроек */
@@ -511,7 +545,12 @@
     else mark(mode);
   };
   document.querySelectorAll(".librow").forEach((b) => {
-    b.onclick = () => { closePanel(); setMode(b.dataset.mode, false); toggle(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    b.onclick = () => {
+      closePanel();
+      setMode(b.dataset.mode, false);
+      if (VOICE[b.dataset.mode]) toggle();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
   });
   $("icsBtn").onclick = ics;
   $("notifyBtn").onclick = notify;
