@@ -102,6 +102,19 @@
   .linkbtn{border:0;background:none;color:var(--violet);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
   .due{margin-top:10px;font-size:12px;color:var(--gold);letter-spacing:.04em;min-height:15px}
 
+  /* «Как это работает» */
+  details.how{margin-top:18px;border-radius:24px;
+    background:rgba(21,12,42,.72);border:1px solid var(--line);overflow:hidden}
+  details.how summary{list-style:none;cursor:pointer;padding:15px 18px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
+  details.how summary::-webkit-details-marker{display:none}
+  details.how summary::after{content:"▾";color:var(--violet);font-size:13px;transition:.3s}
+  details.how[open] summary::after{transform:rotate(180deg)}
+  details.how .body{padding:0 18px 16px;font-size:12.5px;line-height:1.7;color:#c3b6de}
+  details.how .body p{margin:0 0 10px}
+  details.how .body b{color:var(--text);font-weight:600}
+
   /* Батарея 21 день */
   .battery{margin-top:20px;border-radius:24px;padding:16px 18px 18px;
     background:rgba(21,12,42,.72);border:1px solid var(--line)}
@@ -190,6 +203,17 @@
     <div class="done"><span id="doneLabel">сегодня ещё не было</span><button class="linkbtn" id="markDone">отметить сделанной</button></div>
     <div class="due" id="due"></div>
   </div>
+
+  <details class="how">
+    <summary>Как это работает</summary>
+    <div class="body">
+      <p><b>Почему именно утро.</b> Первые минуты после пробуждения мозг — как чистый лист: нейронные сети настраиваются на «частоту» дня. Кто задаёт её первым — тот и задаёт: эта практика или лента в телефоне.</p>
+      <p><b>Дыхание 4/6.</b> Вдох на четыре, выдох на шесть — длинный выдох даёт телу сигнал «можно расслабиться», и нервная система переключается в спокойный режим. Только из этого состояния работают проговоры.</p>
+      <p><b>Частоты.</b> Тон 528 Гц — из традиции «частот Солфеджо». Бинауральный ритм 10 Гц (200 Гц в одно ухо, 210 в другое) — альфа-диапазон: спокойная собранность, в которой легко впитываются новые установки. Работает в наушниках.</p>
+      <p><b>Проговоры.</b> Фразы, сказанные вслух в первые минуты дня, закрепляются как его настройка. Повтор про себя включает механизм запоминания — ты не просто слушаешь, ты записываешь.</p>
+      <p>Это практика осознанного выбора: входить в день так, как нужно тебе. Не заменяет врача.</p>
+    </div>
+  </details>
 
   <div class="battery fadein">
     <div class="top"><span>Батарея · 21 день</span><span id="branchCount">0 / 21</span></div>
