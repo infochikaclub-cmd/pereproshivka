@@ -42,10 +42,10 @@
   @keyframes brandglow{0%,100%{filter:drop-shadow(0 0 16px rgba(167,139,250,.35))}
     50%{filter:drop-shadow(0 0 30px rgba(167,139,250,.7)) drop-shadow(0 0 50px rgba(103,232,249,.25))}}
   .hello{text-align:center;font-family:var(--head);font-size:19px;margin:0 0 18px;
-    letter-spacing:.1em;
-    background:linear-gradient(100deg,#c9b3ff 0%,#8fd4ff 45%,#ffd9a0 90%);
+    letter-spacing:.12em;
+    background:linear-gradient(100deg,#ffe9c9 0%,#ffd9a0 55%,#f2c287 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 14px rgba(167,139,250,.30))}
+    filter:drop-shadow(0 0 14px rgba(255,217,160,.35))}
 
   .hero{position:relative;border-radius:28px;overflow:hidden;
     box-shadow:0 0 60px rgba(103,232,249,.12), 0 0 90px rgba(167,139,250,.12)}
@@ -227,7 +227,6 @@
     <div class="locknote" id="locknote" style="display:none">✦ запишем голосом — совсем скоро</div>
     <div class="bar"><div class="fill" id="fill"></div></div>
     <div class="time"><span id="cur">00:00</span><span id="total">05:00</span></div>
-    <div class="done"><span id="doneLabel">сегодня ещё не было</span><button class="linkbtn" id="markDone">отметить сделанной</button></div>
     <div class="due" id="due"></div>
   </div>
 
@@ -235,10 +234,10 @@
     <summary>Как это работает</summary>
     <div class="body">
       <p><b>Почему именно утро.</b> Первые минуты после пробуждения мозг — как чистый лист: нейронные сети настраиваются на «частоту» дня. Кто задаёт её первым — тот и задаёт: эта практика или лента в телефоне.</p>
-      <p><b>Дыхание 4/6.</b> Вдох на четыре, выдох на шесть — длинный выдох даёт телу сигнал «можно расслабиться», и нервная система переключается в спокойный режим. Только из этого состояния работают проговоры.</p>
-      <p><b>Частоты.</b> Тон 528 Гц — из традиции «частот Солфеджо». Бинауральный ритм 10 Гц (200 Гц в одно ухо, 210 в другое) — альфа-диапазон: спокойная собранность, в которой легко впитываются новые установки. Работает в наушниках.</p>
-      <p><b>Проговоры.</b> Фразы, сказанные вслух в первые минуты дня, закрепляются как его настройка. Повтор про себя включает механизм запоминания — ты не просто слушаешь, ты записываешь.</p>
-      <p>Это практика осознанного выбора: входить в день так, как нужно тебе. Не заменяет врача.</p>
+      <p><b>Дыхание 4/6.</b> Вдох на четыре, выдох на шесть. Длинный выдох говорит телу: всё в порядке, можно расслабиться. Нервная система верит телу больше, чем словам, — поэтому сначала дышим, потом слушаем.</p>
+      <p><b>Тихие частоты.</b> Под голосом лежит мягкий тон 528 Гц, а в наушниках — едва уловимый ритм 10 Гц: состояние, в котором ум спокоен и легко принимает новое. Не магия — просто настройка, как камертон.</p>
+      <p><b>Фразы.</b> Слова, услышанные в таком состоянии, запоминаются глубже прочитанных. Ты не слушаешь кого-то — ты настраиваешь себя.</p>
+      <p>Пять минут тишины вместо ленты — и день начинается с тебя, а не с чужих новостей. Это не медицина: если кружится голова — просто открой глаза.</p>
     </div>
   </details>
 
@@ -283,7 +282,7 @@
     forgive: "audio/proshchenie.mp3"
   };
   const META = {
-    morning: { name: "Включение", sub: "утро · наушники · глаза закрыты", dur: "07:34", total: 454 },
+    morning: { name: "Включение", sub: "утро · наушники · глаза закрыты", dur: "08:21", total: 501 },
     evening: { name: "Режим „Ночь“. Обновление", sub: "засыпай под практику · наушники", dur: "06:36", total: 396 },
     day: { name: "Перезагрузка", sub: "сидя · точка между бровями · пять минут", dur: "03:48", total: 228 },
     energy: { name: "Батарея 100%", sub: "лёжа · тело отдаёт вес · тёплая волна", dur: "06:31", total: 392 },
@@ -468,9 +467,6 @@
   }
 
   function renderDone() {
-    const d = isDone(mode);
-    $("doneLabel").textContent = d ? "сделано сегодня" : "сегодня ещё не было";
-    $("markDone").textContent = d ? "снять отметку" : "отметить сделанной";
     const days = doneDays();
     const n = Math.min(days.length, 21);
     $("branchCount").textContent = n + " / 21";
@@ -540,10 +536,6 @@
   }
 
   $("play").onclick = toggle;
-  $("markDone").onclick = () => {
-    if (isDone(mode)) { const all = doneMap(); if (all[dkey()]) delete all[dkey()][mode]; store("perep_done", all); renderDone(); }
-    else mark(mode);
-  };
   document.querySelectorAll(".librow").forEach((b) => {
     b.onclick = () => {
       closePanel();
