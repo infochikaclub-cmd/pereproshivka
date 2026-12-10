@@ -8,15 +8,19 @@
 <meta name="theme-color" content="#070312">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#070312; --card:#150c2a; --text:#f3e8ff; --muted:#9a8fb5;
     --violet:#a78bfa; --cyan:#67e8f9; --gold:#ffd9a0; --rose:#f0a6ff;
     --line:rgba(167,139,250,.22);
+    --head:"Poiret One",Georgia,serif; --body:"Manrope","Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;min-height:100%;color:var(--text);
-    font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg)}
+    font-family:var(--body);background:var(--bg)}
   /* живой фон: два градиентных слоя, перекрестное затухание */
   .bg{position:fixed;inset:0;z-index:-2;transition:opacity 2.4s ease;pointer-events:none}
   .bg.b{opacity:0}
@@ -29,9 +33,13 @@
   .gear:hover{color:var(--text);border-color:rgba(167,139,250,.6);
     box-shadow:0 0 18px rgba(167,139,250,.25)}
 
-  .kicker{text-align:center;letter-spacing:.42em;font-size:12px;color:var(--violet);
-    margin:8px 0 4px;text-shadow:0 0 18px rgba(167,139,250,.55)}
-  .hello{text-align:center;font-family:Georgia,serif;font-size:18px;color:#d9cdf0;margin:0 0 16px}
+  .kicker{text-align:center;letter-spacing:.34em;font-size:14px;color:var(--violet);
+    font-family:var(--head);margin:8px 0 6px;text-shadow:0 0 22px rgba(167,139,250,.65);
+    animation:kickerglow 5s ease-in-out infinite}
+  @keyframes kickerglow{0%,100%{text-shadow:0 0 20px rgba(167,139,250,.6)}
+    50%{text-shadow:0 0 34px rgba(167,139,250,.95),0 0 64px rgba(103,232,249,.4)}}
+  .hello{text-align:center;font-family:var(--head);font-size:24px;color:#efe4ff;margin:0 0 16px;
+    letter-spacing:.06em}
 
   .hero{position:relative;border-radius:28px;overflow:hidden;
     box-shadow:0 0 60px rgba(103,232,249,.12), 0 0 90px rgba(167,139,250,.12)}
@@ -44,8 +52,13 @@
   .hero::after{content:"";position:absolute;inset:0;z-index:2;
     background:linear-gradient(180deg, transparent 55%, rgba(7,3,18,.55) 82%, transparent 100%)}
 
-  .quote{margin:16px 12px 20px;text-align:center;font-family:Georgia,serif;font-style:italic;
-    font-size:14px;line-height:1.7;color:#b9abd4;min-height:48px;transition:opacity .8s}
+  .quote{margin:18px 14px 22px;text-align:center;font-family:var(--head);
+    font-size:17px;line-height:1.6;letter-spacing:.05em;min-height:52px;
+    background:linear-gradient(100deg,#c9b3ff 0%,#8fd4ff 45%,#ffd9a0 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 16px rgba(167,139,250,.30));
+    transition:opacity .9s ease, transform .9s ease}
+  .quote.out{opacity:0;transform:translateY(8px)}
 
   .now{display:flex;justify-content:center;margin:0 0 14px}
   .chip{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);
@@ -61,7 +74,8 @@
   .player .row{display:flex;justify-content:space-between;align-items:center}
   .tag{font-size:10px;letter-spacing:.24em;color:var(--cyan);text-transform:uppercase}
   .dur{font-size:12px;color:var(--muted)}
-  .name{font-family:Georgia,serif;font-size:26px;line-height:1.25;margin-top:12px}
+  .name{font-family:var(--head);font-size:30px;line-height:1.2;margin-top:12px;letter-spacing:.04em;
+    color:#efe4ff;text-shadow:0 0 26px rgba(167,139,250,.4)}
   .sub{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em;min-height:16px}
 
   .playwrap{position:relative;width:120px;height:120px;margin:18px auto 8px}
@@ -109,7 +123,7 @@
     padding:13px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);
     font-family:inherit;text-align:left;cursor:pointer;transition:background .2s}
   .librow:active{background:rgba(167,139,250,.06)}
-  .librow b{font-family:Georgia,serif;font-size:16px;font-weight:400;display:block}
+  .librow b{font-family:var(--head);font-size:17px;font-weight:400;display:block;letter-spacing:.03em}
   .librow small{display:block;color:var(--muted);font-size:11px;margin-top:4px;letter-spacing:.04em}
   .libplay{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
     color:var(--cyan);border:1px solid rgba(103,232,249,.45);font-size:11px;transition:.25s}
@@ -328,8 +342,18 @@
     requestAnimationFrame(tick);
   })();
 
-  /* цитата дня */
-  $("quote").innerHTML = QUOTES[new Date().getDate() % QUOTES.length];
+  /* цитата: ротация с плавным появлением */
+  let qi = new Date().getDate() % QUOTES.length;
+  $("quote").textContent = QUOTES[qi];
+  setInterval(() => {
+    const q = $("quote");
+    q.classList.add("out");
+    setTimeout(() => {
+      qi = (qi + 1) % QUOTES.length;
+      q.textContent = QUOTES[qi];
+      q.classList.remove("out");
+    }, 900);
+  }, 22000);
 
   function setIcon(p) {
     $("icon").innerHTML = p ? PAUSE : PLAY;
