@@ -94,6 +94,16 @@
     color:var(--text);font-family:inherit;letter-spacing:.14em;text-transform:uppercase;
     font-size:12px;cursor:pointer}
   .log{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7;white-space:pre-wrap}
+  .lib{margin-top:16px;border-radius:24px;padding:8px 18px 10px;
+    background:rgba(21,12,42,.72);border:1px solid var(--line)}
+  .libtitle{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);padding:10px 0 4px}
+  .librow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);
+    font-family:inherit;text-align:left;cursor:pointer}
+  .librow b{font-family:Georgia,serif;font-size:15px;font-weight:400;display:block}
+  .librow small{display:block;color:var(--muted);font-size:11px;margin-top:4px;letter-spacing:.04em}
+  .libplay{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    color:var(--cyan);border:1px solid rgba(103,232,249,.45);font-size:11px}
   .mark{text-align:center;margin:26px 0 4px;color:var(--violet);font-size:20px;
     text-shadow:0 0 18px rgba(167,139,250,.7)}
   .foot{font-size:11px;color:#6f6488;line-height:1.6;text-align:center;letter-spacing:.04em}
@@ -134,6 +144,14 @@
     <div class="done"><span id="doneLabel">сегодня ещё не было</span><button class="linkbtn" id="markDone">отметить сделанной</button></div>
   </div>
 
+  <div class="lib">
+    <div class="libtitle">Ещё практики</div>
+    <button class="librow" data-mode="energy"><span><b>Батарея 100%</b><small>4:17 · по необходимости · черновик</small></span><span class="libplay">▶</span></button>
+    <button class="librow" data-mode="cord"><span><b>Забыть устройство</b><small>4:18 · только те, с кем не по пути · черновик</small></span><span class="libplay">▶</span></button>
+    <button class="librow" data-mode="cleanse"><span><b>Удалить старые программы</b><small>7:43 · 2–3 раза, не каждый вечер · черновик</small></span><span class="libplay">▶</span></button>
+    <button class="librow" data-mode="forgive"><span><b>Очистить историю</b><small>4:06 · когда поднимается вина · черновик</small></span><span class="libplay">▶</span></button>
+  </div>
+
   <div class="branch">
     <div class="top"><span>Ветка</span><span id="branchCount">0 / 21</span></div>
     <div class="dots" id="dots"></div>
@@ -169,12 +187,20 @@
   const TRACKS = {
     morning: "audio/morning.mp3",
     evening: "audio/evening.mp3",
-    day: "audio/day.mp3"
+    day: "audio/day.mp3",
+    energy: "audio/vozvrat_energii.mp3",
+    cord: "audio/obryv_svyazey.mp3",
+    cleanse: "audio/vygruzka_programm.mp3",
+    forgive: "audio/proshchenie.mp3"
   };
   const META = {
-    morning: { name: "Утро. Настройка", sub: "наушники · глаза закрыты", dur: "05:00", total: 300 },
-    evening: { name: "Вечер. Тепло", sub: "наушники · глаза закрыты", dur: "12:00", total: 720 },
-    day: { name: "День. Третий глаз", sub: "сидя · точка между бровями", dur: "05:00", total: 300 }
+    morning: { name: "Включение", sub: "наушники · глаза закрыты · черновик", dur: "05:00", total: 300 },
+    evening: { name: "Режим „Ночь“. Обновление", sub: "наушники · глаза закрыты", dur: "06:36", total: 396 },
+    day: { name: "Перезагрузка", sub: "сидя · точка между бровями · черновик", dur: "05:00", total: 300 },
+    energy: { name: "Батарея 100%", sub: "лёжа · вес тела на поверхности · черновик", dur: "04:17", total: 257 },
+    cord: { name: "Забыть устройство", sub: "лёжа · только те, с кем не по пути · черновик", dur: "04:18", total: 258 },
+    cleanse: { name: "Удалить старые программы", sub: "лёжа · жертва, покинутость, недостаточность, я сам · черновик", dur: "07:43", total: 463 },
+    forgive: { name: "Очистить историю", sub: "лёжа · когда поднимается вина · черновик", dur: "04:06", total: 246 }
   };
   const PLAY = '<path d="M8 5v14l11-7z"/>';
   const PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
@@ -209,7 +235,12 @@
     const h = new Date().getHours();
     return h < 5 ? "Доброй ночи" : h < 11 ? "Доброе утро" : h < 18 ? "Добрый день" : "Добрый вечер";
   }
-  function label(m) { return m === "morning" ? "утро" : m === "day" ? "день" : "вечер"; }
+  function label(m) {
+    if (m === "morning") return "утро";
+    if (m === "day") return "день";
+    if (m === "evening") return "вечер";
+    return META[m] ? META[m].name.toLowerCase() : "практика";
+  }
 
   function setIcon(p) {
     $("icon").innerHTML = p ? PAUSE : PLAY;
@@ -305,11 +336,11 @@
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pereproshivka//Meditations//RU",
       "BEGIN:VEVENT", "UID:morning-" + d + "@perep", "DTSTAMP:" + d + "T000000Z",
       "DTSTART:" + d + "T080000", "DURATION:PT5M", "RRULE:FREQ=DAILY;COUNT=21",
-      "SUMMARY:Утро. Настройка", "DESCRIPTION:5 минут: дыхание, благодарность, вопросы.",
+      "SUMMARY:Включение", "DESCRIPTION:5 минут: дыхание, благодарность, вопросы.",
       "END:VEVENT",
       "BEGIN:VEVENT", "UID:evening-" + d + "@perep", "DTSTAMP:" + d + "T000000Z",
-      "DTSTART:" + d + "T210000", "DURATION:PT12M", "RRULE:FREQ=DAILY;COUNT=21",
-      "SUMMARY:Вечер. Тепло", "DESCRIPTION:12 минут: благодарность, тело, образ.",
+      "DTSTART:" + d + "T210000", "DURATION:PT7M", "RRULE:FREQ=DAILY;COUNT=21",
+      "SUMMARY:Режим «Ночь». Обновление", "DESCRIPTION:6:36: благодарность, тело, образ.",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     const blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
@@ -334,6 +365,9 @@
   $("tabMorning").onclick = () => setMode("morning", false);
   $("tabEvening").onclick = () => setMode("evening", false);
   $("tabDay").onclick = () => setMode("day", false);
+  document.querySelectorAll(".librow").forEach((b) => {
+    b.onclick = () => { setMode(b.dataset.mode, false); toggle(); };
+  });
   $("play").onclick = toggle;
   $("markDone").onclick = () => {
     if (isDone(mode)) { const all = doneMap(); if (all[dkey()]) delete all[dkey()][mode]; store("perep_done", all); renderDone(); }

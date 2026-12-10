@@ -1,4 +1,4 @@
-const CACHE = "perep-v1";
+const CACHE = "perep-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,11 @@ const ASSETS = [
   "./icon-512.png",
   "./audio/morning.mp3",
   "./audio/evening.mp3",
-  "./audio/day.mp3"
+  "./audio/day.mp3",
+  "./audio/vozvrat_energii.mp3",
+  "./audio/obryv_svyazey.mp3",
+  "./audio/vygruzka_programm.mp3",
+  "./audio/proshchenie.mp3"
 ];
 
 self.addEventListener("install", (e) => {
