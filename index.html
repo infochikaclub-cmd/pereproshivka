@@ -162,14 +162,19 @@
   .battery{margin-top:20px;border-radius:24px;padding:16px 18px 18px;
     background:rgba(21,12,42,.72);border:1px solid var(--line)}
   .battery .top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.08em}
-  .cells{display:flex;gap:4px;margin-top:12px}
-  .cells span{flex:1;height:22px;border-radius:6px;border:1px solid rgba(167,139,250,.35);
-    background:rgba(255,255,255,.03);transition:.4s}
-  .cells span.on{background:linear-gradient(160deg,#a78bfa,#67e8f9);border-color:transparent;
-    box-shadow:0 0 10px rgba(167,139,250,.7)}
-  .cells span.next{animation:nextblink 2.2s ease-in-out infinite}
-  @keyframes nextblink{0%,100%{border-color:rgba(167,139,250,.35)}50%{border-color:rgba(255,217,160,.9);
-    box-shadow:0 0 10px rgba(255,217,160,.35)}}
+  .cells{position:relative;display:flex;gap:2px;margin-top:16px;padding:4px 2px;align-items:center}
+  .cells::before{content:"";position:absolute;left:4px;right:4px;top:50%;
+    border-top:1.5px dashed rgba(185,168,255,.30)}
+  .cells span{position:relative;flex:1;aspect-ratio:1;max-width:17px;border-radius:50%;
+    border:1px dashed rgba(167,139,250,.5);
+    background:radial-gradient(circle at 35% 30%,rgba(185,168,255,.18),rgba(21,12,42,.55));
+    transition:.45s}
+  .cells span.on{border:1px solid rgba(255,217,160,.85);
+    background:radial-gradient(circle at 50% 42%,#fff6dd 0%,#ffd9a0 32%,#e8b85c 58%,#8c7cff 105%);
+    box-shadow:0 0 9px rgba(255,200,120,.6),0 0 18px rgba(167,139,250,.30)}
+  .cells span.next{animation:nextblink 3.4s ease-in-out infinite}
+  @keyframes nextblink{0%,100%{border-color:rgba(167,139,250,.5);box-shadow:none}
+    50%{border-color:rgba(255,217,160,.95);box-shadow:0 0 10px rgba(255,217,160,.45)}}
   .battnote{margin-top:10px;font-size:11px;color:#6f6488;text-align:center;letter-spacing:.04em}
 
   .lib{margin-top:18px;border-radius:24px;padding:8px 18px 10px;
@@ -700,6 +705,7 @@
     const days = doneDays();
     const n = Math.min(days.length, 21);
     $("branchCount").textContent = n + " / 21";
+    if (n >= 21) document.querySelector(".battnote").textContent = "нить собрана целиком: 21 искра. дальше — просто продолжай сиять.";
     const cells = $("cells");
     if (!cells.children.length) {
       for (let i = 0; i < 21; i++) cells.appendChild(document.createElement("span"));
