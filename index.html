@@ -250,6 +250,7 @@
   <div class="lib fadein">
     <div class="libtitle">Ещё настройки</div>
     <button class="librow" data-mode="energy"><span><b>Вернуть заряд</b><small>7:09 · собери свою энергию · с твоим голосом</small></span><span class="libplay">▶</span></button>
+    <button class="librow" data-mode="era"><span><b>Новая эра</b><small>4:11 · синергия с миром · с твоим голосом</small></span><span class="libplay">▶</span></button>
     <button class="librow soon" data-mode="cord"><span><b>Закрыть лишние вкладки</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
     <button class="librow soon" data-mode="cleanse"><span><b>Удалить старые программы</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
     <button class="librow soon" data-mode="forgive"><span><b>Очистить историю</b><small>скоро · запишем голосом</small></span><span class="libplay">скоро</span></button>
@@ -279,7 +280,8 @@
     energy: "audio/vozvrat_energii.mp3",
     cord: "audio/obryv_svyazey.mp3",
     cleanse: "audio/vygruzka_programm.mp3",
-    forgive: "audio/proshchenie.mp3"
+    forgive: "audio/proshchenie.mp3",
+    era: "audio/era.mp3"
   };
   const META = {
     morning: { name: "Включение", sub: "Проснись, настройся на синергию с миром и начни день с себя.", dur: "08:21", total: 501 },
@@ -288,9 +290,10 @@
     energy: { name: "Вернуть заряд", sub: "Собери свою энергию и вернись в свой центр.", dur: "07:09", total: 429 },
     cord: { name: "Закрыть лишние вкладки", sub: "Отключи шум ленты и освободи место для себя.", dur: "04:18", total: 258 },
     cleanse: { name: "Удалить старые программы", sub: "Отпусти убеждения, которые больше тебе не нужны.", dur: "07:43", total: 463 },
-    forgive: { name: "Очистить историю", sub: "Отпусти вину и освободи место для нового.", dur: "04:06", total: 246 }
+    forgive: { name: "Очистить историю", sub: "Отпусти вину и освободи место для нового.", dur: "04:06", total: 246 },
+    era: { name: "Новая эра", sub: "Вступи в самую сильную и удачную эру своей жизни.", dur: "04:11", total: 251 }
   };
-  const VOICE = { morning: true, day: true, energy: true, evening: true, cord: false, cleanse: false, forgive: false };
+  const VOICE = { morning: true, day: true, energy: true, evening: true, cord: false, cleanse: false, forgive: false, era: true };
   const QUOTES = [
     "«Тишина — это не отсутствие звуков, а присутствие сознания.»",
     "«Пять минут для себя — это не роскошь. Это зарядка.»",

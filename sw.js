@@ -1,4 +1,4 @@
-const CACHE = "chika-v17";
+const CACHE = "chika-v18";
 const ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,8 @@ const ASSETS = [
   "./audio/vozvrat_energii.mp3",
   "./audio/obryv_svyazey.mp3",
   "./audio/vygruzka_programm.mp3",
-  "./audio/proshchenie.mp3"
+  "./audio/proshchenie.mp3",
+  "./audio/era.mp3"
 ];
 
 self.addEventListener("install", (e) => {
