@@ -1,4 +1,4 @@
-const CACHE = "chika-v20";
+const CACHE = "chika-v21";
 const ASSETS = [
   "./",
   "./index.html",
