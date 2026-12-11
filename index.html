@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Настройки · ЧИКА</title>
+<meta name="description" content="Короткие аудиопрактики с живым голосом: утро, день и вечер. Нажми play — и пять минут тишины для себя.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ЧИКА · Настройки">
+<meta property="og:description" content="Утром — включиться, днём — выдохнуть, вечером — отпустить день. Аудиопрактики с живым голосом. Ничего устанавливать не нужно.">
+<meta property="og:image" content="https://infochikaclub-cmd.github.io/pereproshivka/hero.webp">
+<meta property="og:url" content="https://infochikaclub-cmd.github.io/pereproshivka/">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#070312">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -203,6 +211,29 @@
   /* стежковые рамки вокруг карточек */
   .player,.lib,.battery,details.how{border-style:dashed;border-width:1.5px}
 
+  .herocap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 16px 12px;
+    text-align:center;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#e6d9ff;
+    text-shadow:0 0 12px rgba(7,3,18,.9),0 0 22px rgba(7,3,18,.8);background:linear-gradient(0deg,rgba(7,3,18,.65),transparent)}
+
+  /* приветствие для тех, кто пришёл по ссылке */
+  .welcome{margin:0 0 18px;border-radius:26px;padding:20px 20px 16px;text-align:center;
+    background:linear-gradient(165deg,rgba(32,19,62,.94),rgba(15,8,32,.94));
+    border:1.5px dashed rgba(167,139,250,.35);box-shadow:0 0 40px rgba(103,232,249,.08)}
+  .welcome h2{font-family:var(--head);font-weight:400;font-size:23px;margin:0 0 10px;letter-spacing:.05em;color:#efe4ff}
+  .welcome p{font-size:12.5px;line-height:1.7;color:#c3b6de;margin:0 0 10px;text-align:left}
+  .welcome p b{color:var(--text);font-weight:600}
+  .welcome .steps{font-size:12px;line-height:1.75;color:#b9a9d9;text-align:left;
+    border-top:1px solid var(--line);padding-top:10px;margin-top:4px;display:none}
+  .welcome .steps.show{display:block}
+  .wrow{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .wbtn{flex:1;min-width:130px;padding:12px 14px;border-radius:999px;border:none;cursor:pointer;
+    font-family:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0a0618;
+    background:linear-gradient(145deg,#a78bfa,#67e8f9);box-shadow:0 0 20px rgba(139,92,246,.35);transition:.25s}
+  .wbtn.ghost{background:rgba(167,139,250,.08);color:#d9c8ff;border:1px solid rgba(167,139,250,.4);box-shadow:none}
+  .wbtn:active{transform:scale(.96)}
+  .wclose{margin-top:12px;background:none;border:0;color:#6f6488;font:inherit;font-size:11px;cursor:pointer;letter-spacing:.08em}
+  .sharehint{margin-top:10px;font-size:11px;color:var(--cyan);min-height:14px;letter-spacing:.06em}
+
   .fadein{animation:fadein .8s ease both}
   @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
@@ -221,8 +252,29 @@
   </div>
   <div class="hello" id="hello">Доброе утро</div>
 
+  <div class="welcome" id="welcome" style="display:none">
+    <h2>Ты здесь — и это уже начало</h2>
+    <p>Это <b>«Настройки»</b> — короткие аудиопрактики с живым голосом, а не роботом. Утром — включиться, днём — выдохнуть, вечером — отпустить день и заснуть.</p>
+    <p><b>Ничего не нужно устанавливать.</b> Просто нажми ▶ на практике ниже. Лучше в наушниках, глаза можно закрыть. Пять–восемь минут — и всё.</p>
+    <div class="wrow">
+      <button class="wbtn" id="wStart">Начать практику</button>
+      <button class="wbtn ghost" id="wHow">На экран телефона</button>
+    </div>
+    <div class="steps" id="wSteps">
+      <b>Айфон:</b> открой ссылку в Safari → кнопка «Поделиться» → «На экран “Домой”».<br>
+      <b>Андроид:</b> открой в Chrome → меню ⋮ → «Добавить на главный экран».<br>
+      Появится иконка-колесо: открывается как приложение, работает даже без интернета после первого прослушивания.
+    </div>
+    <div class="wrow">
+      <button class="wbtn ghost" id="wShare">Поделиться с подругой</button>
+    </div>
+    <div class="sharehint" id="shareHint"></div>
+    <button class="wclose" id="wClose">закрыть приветствие</button>
+  </div>
+
   <div class="hero fadein">
     <img src="hero.webp" alt="Дух леса — вышитый хранитель приложения">
+    <div class="herocap">Дух леса · хранитель этой тишины</div>
   </div>
 
   <div class="quote" id="quote"></div>
@@ -276,6 +328,8 @@
   <h3>Настройки</h3>
   <button class="setbtn" id="icsBtn"><span><span class="ico">◷</span>Напомнить в календарь</span><small>файл .ics на 21 день, утро и вечер</small></button>
   <button class="setbtn" id="notifyBtn"><span><span class="ico">✦</span>Разрешить уведомления</span><small>браузерные, только если практика не сделана</small></button>
+  <button class="setbtn" id="shareBtn"><span><span class="ico">✧</span>Поделиться с подругой</span><small>отправить ссылку на практики</small></button>
+  <div class="sharehint" id="shareHint2"></div>
   <button class="setbtn" id="installBtn" style="display:none"><span><span class="ico">⇩</span>Установить на телефон</span><small>иконка на домашний экран</small></button>
   <div class="foot2">Утро 5:00–11:00 · День 11:00–18:00 · Вечер после 18:00<br>Режим выбирается сам, всегда можно вернуть «авто».</div>
 </div>
@@ -680,6 +734,44 @@
     deferredPrompt = null;
     $("installBtn").style.display = "none";
   };
+  /* приветствие для новых гостей */
+  const WELCOME_KEY = "perep_welcome_v1";
+  if (!read(WELCOME_KEY, false)) $("welcome").style.display = "block";
+  function closeWelcome() { $("welcome").style.display = "none"; store(WELCOME_KEY, true); }
+  $("wClose").onclick = closeWelcome;
+  $("wHow").onclick = () => {
+    const st = $("wSteps");
+    st.classList.toggle("show");
+    $("wHow").textContent = st.classList.contains("show") ? "Скрыть инструкцию" : "На экран телефона";
+  };
+  $("wStart").onclick = () => {
+    closeWelcome();
+    if (VOICE[mode]) toggle();
+  };
+
+  /* поделиться ссылкой */
+  const SHARE_URL = location.origin + location.pathname;
+  const SHARE_TEXT = "Загляни в «Настройки» — короткие аудиопрактики на утро, день и вечер. Ничего устанавливать не надо, просто нажми play.";
+  async function share(hintEl) {
+    const hint = $(hintEl);
+    if (navigator.share) {
+      try { await navigator.share({ title: "ЧИКА · Настройки", text: SHARE_TEXT, url: SHARE_URL }); hint.textContent = ""; return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try {
+      await navigator.clipboard.writeText(SHARE_URL);
+      hint.textContent = "ссылка скопирована — отправь её в сообщениях";
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = SHARE_URL; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); hint.textContent = "ссылка скопирована — отправь её в сообщениях"; }
+      catch (e2) { hint.textContent = SHARE_URL; }
+      ta.remove();
+    }
+  }
+  $("wShare").onclick = () => share("shareHint");
+  $("shareBtn").onclick = () => share("shareHint2");
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
