@@ -25,19 +25,19 @@
   .bg{position:fixed;inset:0;z-index:-2;transition:opacity 2.4s ease;pointer-events:none}
   .bg.b{opacity:0}
   #stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  #stitch{position:fixed;inset:0;z-index:-1;pointer-events:none}
   .wrap{max-width:560px;margin:0 auto;padding:20px 18px 44px;position:relative}
 
-  .gear{position:absolute;top:16px;right:14px;width:42px;height:42px;border-radius:50%;
-    border:1px solid var(--line);background:rgba(21,12,42,.6);color:var(--muted);
-    font-size:18px;cursor:pointer;display:grid;place-items:center;transition:.3s;z-index:5}
-  .gear:hover{color:var(--text);border-color:rgba(167,139,250,.6);
-    box-shadow:0 0 18px rgba(167,139,250,.25)}
+  .gear{justify-self:end;width:38px;height:38px;margin-right:4px;border:0;background:none;
+    font-size:21px;color:#d9c8ff;cursor:pointer;display:grid;place-items:center;transition:.3s;z-index:5;
+    text-shadow:0 0 10px rgba(167,139,250,.65),0 0 22px rgba(103,232,249,.2)}
+  .gear:hover{color:#fff;text-shadow:0 0 14px rgba(167,139,250,.9),0 0 30px rgba(103,232,249,.35)}
 
-  .brandrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
-  .brandlogo{width:46px;height:46px;flex:0 0 46px;animation:wheelspin 120s linear infinite;
-    filter:drop-shadow(0 0 10px rgba(140,124,255,.55)) drop-shadow(0 0 22px rgba(94,216,242,.2))}
+  .topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:10px}
+  .brandlogo{justify-self:start;width:38px;height:38px;margin-left:4px;animation:wheelspin 120s linear infinite;
+    filter:drop-shadow(0 0 9px rgba(140,124,255,.55)) drop-shadow(0 0 20px rgba(94,216,242,.2))}
   .brandlogo img{width:100%;height:100%;display:block}
-  .brand{text-align:center;letter-spacing:.5em;font-size:26px;color:#efe4ff;
+  .brand{grid-column:2;text-align:center;letter-spacing:.5em;font-size:25px;color:#efe4ff;
     font-family:var(--head);margin:0;padding-left:.5em;
     background:linear-gradient(100deg,#d9c6ff 0%,#a78bfa 40%,#67e8f9 80%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -216,14 +216,15 @@
 <div class="bg a" id="bgA"></div>
 <div class="bg b" id="bgB"></div>
 <canvas id="stars"></canvas>
+<canvas id="stitch"></canvas>
 <img class="deco star1" src="images/winter_star.webp" alt="" aria-hidden="true">
 <img class="deco star2" src="images/winter_star.webp" alt="" aria-hidden="true">
 
 <div class="wrap">
-  <button class="gear" id="gearBtn" aria-label="Настройки">⚙</button>
-  <div class="brandrow fadein">
+  <div class="topbar fadein">
     <span class="brandlogo" aria-hidden="true"><img src="images/wheel_logo.webp" alt=""></span>
     <span class="brand">НАСТРОЙКИ</span>
+    <button class="gear" id="gearBtn" aria-label="Настройки">⚙</button>
   </div>
   <div class="hello" id="hello">Доброе утро</div>
 
@@ -417,6 +418,76 @@
     }
     requestAnimationFrame(tick);
   })();
+
+  /* северная вышивка: стежки по краям появляются по одному */
+  const sc = $("stitch"), sctx = sc.getContext("2d");
+  let spts = [], sn = 0, sprog = 0, sphase = "sew", sphaseT = 0, slast = 0;
+  const SEW_MS = 780, HOLD_MS = 9000, FADE_MS = 4200;
+  function sbuild() {
+    const dpr = devicePixelRatio;
+    sc.width = innerWidth * dpr; sc.height = innerHeight * dpr;
+    const m = Math.max(11, Math.min(18, innerWidth * 0.032)) * dpr;
+    const r = 24 * dpr, W = sc.width, H = sc.height;
+    const x0 = m, y0 = m, x1 = W - m, y1 = H - m;
+    spts = [];
+    const put = (x, y) => spts.push([x, y]);
+    const line = (ax, ay, bx, by) => {
+      const n = Math.max(2, Math.ceil(Math.hypot(bx - ax, by - ay) / (2 * dpr)));
+      for (let i = 0; i <= n; i++) put(ax + (bx - ax) * i / n, ay + (by - ay) * i / n);
+    };
+    const arc = (cx, cy, a0, a1) => {
+      const n = Math.ceil(r * Math.abs(a1 - a0) / (2 * dpr));
+      for (let i = 0; i <= n; i++) {
+        const a = a0 + (a1 - a0) * i / n;
+        put(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+    };
+    line(x0 + r, y0, x1 - r, y0); arc(x1 - r, y0 + r, -Math.PI / 2, 0);
+    line(x1, y0 + r, x1, y1 - r); arc(x1 - r, y1 - r, 0, Math.PI / 2);
+    line(x1 - r, y1, x0 + r, y1); arc(x0 + r, y1 - r, Math.PI / 2, Math.PI);
+    line(x0, y1 - r, x0, y0 + r); arc(x0 + r, y0 + r, Math.PI, Math.PI * 1.5);
+    const step = 15 * dpr, len = 8.5 * dpr;
+    sn = Math.floor(spts.length / step);
+    sc._step = step; sc._len = len; sc._m = m; sc._r = r;
+    sprog = 0; sphase = "sew"; sphaseT = 0;
+  }
+  sbuild();
+  addEventListener("resize", sbuild);
+  (function stick(ts) {
+    const dt = slast ? ts - slast : 16; slast = ts;
+    sphaseT += dt;
+    if (sphase === "sew" && sphaseT >= SEW_MS) { sphaseT = 0; sprog++; if (sprog >= sn) { sphase = "hold"; sphaseT = 0; } }
+    else if (sphase === "hold" && sphaseT >= HOLD_MS) { sphase = "fade"; sphaseT = 0; }
+    else if (sphase === "fade" && sphaseT >= FADE_MS) { sphase = "sew"; sphaseT = 0; sprog = 0; }
+    const dpr = devicePixelRatio, step = sc._step, len = sc._len;
+    const fade = sphase === "fade" ? Math.max(0, 1 - sphaseT / FADE_MS) : 1;
+    sctx.clearRect(0, 0, sc.width, sc.height);
+    sctx.lineCap = "round"; sctx.lineWidth = 1.5 * dpr;
+    const shown = sphase === "fade" ? sn : sprog;
+    for (let i = 0; i < shown; i++) {
+      const j = Math.floor(i * step), k = Math.min(j + Math.floor(len), spts.length - 1);
+      const fresh = (sphase === "sew" && i === sprog - 1);
+      sctx.strokeStyle = fresh
+        ? "rgba(232,184,92," + (0.55 * fade).toFixed(3) + ")"
+        : "rgba(185,168,255," + (0.16 * fade).toFixed(3) + ")";
+      sctx.beginPath();
+      sctx.moveTo(spts[j][0], spts[j][1]);
+      sctx.lineTo(spts[k][0], spts[k][1]);
+      sctx.stroke();
+    }
+    // крестики-уголки: нежные метки в четырёх углах рамки
+    const m = sc._m, r = sc._r, W = sc.width, H = sc.height;
+    sctx.strokeStyle = "rgba(140,124,255," + (0.28 * fade).toFixed(3) + ")";
+    sctx.lineWidth = 1.3 * dpr;
+    for (const [cx, cy] of [[m, m], [W - m, m], [W - m, H - m], [m, H - m]]) {
+      const s = 3.2 * dpr;
+      sctx.beginPath();
+      sctx.moveTo(cx - s, cy); sctx.lineTo(cx + s, cy);
+      sctx.moveTo(cx, cy - s); sctx.lineTo(cx, cy + s);
+      sctx.stroke();
+    }
+    requestAnimationFrame(stick);
+  })(0);
 
   /* цитата: ротация с плавным появлением */
   let qi = new Date().getDate() % QUOTES.length;
