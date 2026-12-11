@@ -1,10 +1,11 @@
-const CACHE = "chika-v31";
+const CACHE = "chika-v32";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./hero.webp",
     "./images/wheel_logo.webp",
+    "./images/ember.webp",
   "./icon-192.png",
   "./icon-512.png",
   "./audio/morning.mp3",
