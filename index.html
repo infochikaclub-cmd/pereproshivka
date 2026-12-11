@@ -306,7 +306,7 @@
 
   <div class="player fadein" id="player">
     <div class="row"><span class="tag" id="tag">Сейчас</span><span class="dur" id="dur">05:00</span></div>
-    <div class="name" id="name">Включение</div>
+    <div class="name" id="name">Первый стежок</div>
     <div class="sub" id="sub">наушники · глаза закрыты</div>
     <div class="playwrap" id="playwrap">
       <div class="halo"></div>
@@ -332,22 +332,22 @@
   </details>
 
   <div class="battery fadein">
-    <div class="top"><span>Вернуть заряд · 21 день</span><span id="branchCount">0 / 21</span></div>
+    <div class="top"><span>Твой узор · 21 день</span><span id="branchCount">0 / 21</span></div>
     <div class="cells" id="cells"></div>
-    <div class="battnote">один день — одна зарядка. пропустила — ничего страшного, продолжай.</div>
+    <div class="battnote">один день — один стежок. пропустила — ничего страшного, продолжай.</div>
   </div>
 
   <div class="lib fadein">
     <div class="libtitle">Ещё настройки</div>
-    <button class="librow" data-mode="energy"><span><b>Вернуть заряд</b><small>7:09 · собери свою энергию · с твоим голосом</small></span><span class="libplay"><img src="images/icons/energy.webp" alt=""></span></button>
-    <button class="librow" data-mode="era"><span><b>Новая эра</b><small>4:47 · синергия с миром · с твоим голосом</small></span><span class="libplay"><img src="images/icons/era.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="cord"><span><b>Закрыть лишние вкладки</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/cord.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="cleanse"><span><b>Удалить старые программы</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/cleanse.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="forgive"><span><b>Очистить историю</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/forgive.webp" alt=""></span></button>
+    <button class="librow" data-mode="energy"><span><b>Собрать искру</b><small>7:09 · собери свою энергию · с твоим голосом</small></span><span class="libplay"><img src="images/icons/energy.webp" alt=""></span></button>
+    <button class="librow" data-mode="era"><span><b>Зажечь свою звезду</b><small>4:47 · синергия с миром · с твоим голосом</small></span><span class="libplay"><img src="images/icons/era.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="cord"><span><b>Освободить путь</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/cord.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="cleanse"><span><b>Распустить старый узор</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/cleanse.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="forgive"><span><b>Чистое полотно</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/forgive.webp" alt=""></span></button>
   </div>
 
   <div class="mark">✦</div>
-  <div class="foot">Утро и день — альфа 10 Гц · 528 Гц. Вернуть заряд — тета 6 Гц · 417 Гц.<br>Не заменяет врача. При головокружении — стоп.</div>
+  <div class="foot">Утро и день — альфа 10 Гц · 528 Гц. Собрать искру — тета 6 Гц · 417 Гц.<br>Не заменяет врача. При головокружении — стоп.</div>
 </div>
 
 <div class="shade" id="shade"></div>
@@ -376,14 +376,14 @@
     era: "audio/era.mp3"
   };
   const META = {
-    morning: { name: "Включение", sub: "Проснись, настройся на день и начни его с себя.", dur: "07:03", total: 423 },
-    evening: { name: "Режим сна", sub: "Отпусти день. Пусть обновление начнётся.", dur: "8:13", total: 493 },
-    day: { name: "Перезагрузка", sub: "Несколько минут среди дня, чтобы выдохнуть и снова услышать себя.", dur: "04:03", total: 243 },
-    energy: { name: "Вернуть заряд", sub: "Собери свою энергию и вернись в свой центр.", dur: "07:09", total: 429 },
-    cord: { name: "Закрыть лишние вкладки", sub: "Отключи шум ленты и освободи место для себя.", dur: "04:18", total: 258 },
-    cleanse: { name: "Удалить старые программы", sub: "Отпусти убеждения, которые больше тебе не нужны.", dur: "07:43", total: 463 },
-    forgive: { name: "Очистить историю", sub: "Отпусти вину и освободи место для нового.", dur: "04:06", total: 246 },
-    era: { name: "Новая эра", sub: "Вступи в самую сильную и удачную эру своей жизни.", dur: "04:47", total: 287 }
+    morning: { name: "Первый стежок", sub: "Проснись, настройся на день и начни его с себя.", dur: "07:03", total: 423 },
+    evening: { name: "Вечерний узор", sub: "Отпусти день. Пусть обновление начнётся.", dur: "8:13", total: 493 },
+    day: { name: "Перевести дух", sub: "Несколько минут среди дня, чтобы выдохнуть и снова услышать себя.", dur: "04:03", total: 243 },
+    energy: { name: "Собрать искру", sub: "Собери свою энергию и вернись в свой центр.", dur: "07:09", total: 429 },
+    cord: { name: "Освободить путь", sub: "Отключи шум ленты и освободи место для себя.", dur: "04:18", total: 258 },
+    cleanse: { name: "Распустить старый узор", sub: "Отпусти убеждения, которые больше тебе не нужны.", dur: "07:43", total: 463 },
+    forgive: { name: "Чистое полотно", sub: "Отпусти вину и освободи место для нового.", dur: "04:06", total: 246 },
+    era: { name: "Зажечь свою звезду", sub: "Вступи в самую сильную и удачную эру своей жизни.", dur: "04:47", total: 287 }
   };
   const VOICE = { morning: true, day: true, energy: true, evening: true, cord: false, cleanse: false, forgive: false, era: true };
   const HOW = {
@@ -711,7 +711,7 @@
     const days = doneDays();
     const n = Math.min(days.length, 21);
     $("branchCount").textContent = n + " / 21";
-    if (n >= 21) document.querySelector(".battnote").textContent = "нить собрана целиком: 21 искра. дальше — просто продолжай сиять.";
+    if (n >= 21) document.querySelector(".battnote").textContent = "узор собран целиком: 21 стежок. дальше — просто продолжай сиять.";
     const cells = $("cells");
     if (!cells.children.length) {
       for (let i = 0; i < 21; i++) cells.appendChild(document.createElement("span"));
@@ -751,11 +751,11 @@
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Chika//Nastroyki//RU",
       "BEGIN:VEVENT", "UID:morning-" + d + "@chika", "DTSTAMP:" + d + "T000000Z",
       "DTSTART:" + d + "T080000", "DURATION:PT6M", "RRULE:FREQ=DAILY;COUNT=21",
-      "SUMMARY:Включение", "DESCRIPTION:Дыхание, благодарность, два вопроса.",
+      "SUMMARY:Первый стежок", "DESCRIPTION:Дыхание, благодарность, два вопроса.",
       "END:VEVENT",
       "BEGIN:VEVENT", "UID:evening-" + d + "@chika", "DTSTAMP:" + d + "T000000Z",
       "DTSTART:" + d + "T210000", "DURATION:PT7M", "RRULE:FREQ=DAILY;COUNT=21",
-      "SUMMARY:Режим «Ночь». Обновление", "DESCRIPTION:Благодарность, тело, образ.",
+      "SUMMARY:Вечерний узор", "DESCRIPTION:Благодарность, тело, образ.",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     const blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
