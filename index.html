@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Настройки · ЧИКА</title>
+<title>Настрой · ЧИКА</title>
 <meta name="description" content="Короткие аудиопрактики с живым голосом: утро, день и вечер. Нажми play — и пять минут тишины для себя.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ЧИКА · Настройки">
+<meta property="og:title" content="ЧИКА · Настрой">
 <meta property="og:description" content="Утром — включиться, днём — выдохнуть, вечером — отпустить день. Аудиопрактики с живым голосом. Ничего устанавливать не нужно.">
 <meta property="og:image" content="https://infochikaclub-cmd.github.io/pereproshivka/hero.webp">
 <meta property="og:url" content="https://infochikaclub-cmd.github.io/pereproshivka/">
@@ -271,14 +271,14 @@
 <div class="wrap">
   <div class="topbar fadein">
     <span class="brandlogo" aria-hidden="true"><img src="images/wheel_logo.webp" alt=""></span>
-    <span class="brand">НАСТРОЙКИ</span>
+    <span class="brand">НАСТРОЙ</span>
     <button class="gear" id="gearBtn" aria-label="Настройки">⚙</button>
   </div>
   <div class="hello" id="hello">Доброе утро</div>
 
   <div class="welcome" id="welcome" style="display:none">
     <h2>Ты здесь — и это уже начало</h2>
-    <p>Это <b>«Настройки»</b> — короткие аудиопрактики с живым голосом, а не роботом. Утром — включиться, днём — выдохнуть, вечером — отпустить день и заснуть.</p>
+    <p>Это <b>«Настрой»</b> — короткие аудиопрактики с живым голосом, а не роботом. Утром — включиться, днём — выдохнуть, вечером — отпустить день и заснуть.</p>
     <p><b>Ничего не нужно устанавливать.</b> Просто нажми ▶ на практике ниже. Лучше в наушниках, глаза можно закрыть. Пять–восемь минут — и всё.</p>
     <div class="wrow">
       <button class="wbtn" id="wStart">Начать практику</button>
@@ -338,12 +338,12 @@
   </div>
 
   <div class="lib fadein">
-    <div class="libtitle">Ещё настройки</div>
-    <button class="librow" data-mode="energy"><span><b>Собрать искру</b><small>7:09 · собери свою энергию · с твоим голосом</small></span><span class="libplay"><img src="images/icons/energy.webp" alt=""></span></button>
-    <button class="librow" data-mode="era"><span><b>Зажечь свою звезду</b><small>4:47 · синергия с миром · с твоим голосом</small></span><span class="libplay"><img src="images/icons/era.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="cord"><span><b>Освободить путь</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/cord.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="cleanse"><span><b>Распустить старый узор</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/cleanse.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="forgive"><span><b>Чистое полотно</b><small>скоро · запишем голосом</small></span><span class="libplay"><img src="images/icons/forgive.webp" alt=""></span></button>
+    <div class="libtitle">Ещё стежки</div>
+    <button class="librow" data-mode="energy"><span><b>Собрать искру</b><small>7:09 · собери энергию и вернись в свой центр</small></span><span class="libplay"><img src="images/icons/energy.webp" alt=""></span></button>
+    <button class="librow" data-mode="era"><span><b>Зажечь свою звезду</b><small>4:47 · настройся на свою новую эру</small></span><span class="libplay"><img src="images/icons/era.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="cord"><span><b>Освободить путь</b><small>скоро · отключи шум ленты и чужие голоса</small></span><span class="libplay"><img src="images/icons/cord.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="cleanse"><span><b>Распустить старый узор</b><small>скоро · отпусти убеждения, которые больше не твои</small></span><span class="libplay"><img src="images/icons/cleanse.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="forgive"><span><b>Чистое полотно</b><small>скоро · отпусти вину и освободи место для нового</small></span><span class="libplay"><img src="images/icons/forgive.webp" alt=""></span></button>
   </div>
 
   <div class="mark">✦</div>
@@ -772,7 +772,7 @@
       $("notifyBtn").innerHTML = "Уведомления<small>" + (p === "granted" ? "включены" : "не разрешены браузером") + "</small>";
       if (p === "granted") {
         const d = due();
-        if (d) new Notification("ЧИКА · Настройки", { body: "Пора на " + (d === "morning" ? "утреннюю" : d === "day" ? "дневную" : "вечернюю") + " практику." });
+        if (d) new Notification("ЧИКА · Настрой", { body: "Пора на " + (d === "morning" ? "утреннюю" : d === "day" ? "дневную" : "вечернюю") + " практику." });
       }
     });
   }
@@ -819,7 +819,7 @@
 
   /* поделиться ссылкой */
   const SHARE_URL = location.origin + location.pathname;
-  const SHARE_TEXT = "Загляни в «Настройки» — короткие аудиопрактики на утро, день и вечер. Ничего устанавливать не надо, просто нажми play.";
+  const SHARE_TEXT = "Загляни в «Настрой» — короткие аудиопрактики на утро, день и вечер. Ничего устанавливать не надо, просто нажми play.";
   async function share(hintEl) {
     const hint = $(hintEl);
     if (navigator.share) {
