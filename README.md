@@ -8,7 +8,7 @@
 index.html            — приложение
 manifest.webmanifest  — манифест PWA
 sw.js                 — офлайн-кеш
-hero.png              — картинка наверху
+hero.webp              — картинка наверху
 icon-192.png          — иконка
 icon-512.png          — иконка
 audio/morning.mp3     — утро, 5 минут
