@@ -1,26 +1,25 @@
-const CACHE = "chika-v37";
+const CACHE = "chika-v42-era-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./hero.webp",
-    "./images/wheel_logo.webp",
-    "./images/ember.webp",
-    "./images/icons/energy.webp",
-    "./images/icons/era.webp",
-    "./images/icons/cord.webp",
-    "./images/icons/cleanse.webp",
-    "./images/icons/forgive.webp",
+  "./images/wheel_logo.webp",
+  "./images/ember.webp",
+  "./images/chakra_body.webp",
+  "./images/icons/energy.webp",
+  "./images/icons/era.webp",
+  "./images/icons/starport.webp",
+  "./images/icons/cord.webp",
+  "./images/icons/cleanse.webp",
+  "./images/icons/forgive.webp",
   "./icon-192.png",
   "./icon-512.png",
   "./audio/morning.mp3",
   "./audio/evening.mp3",
-  "./audio/day.mp3",
-  "./audio/vozvrat_energii.mp3",
-  "./audio/obryv_svyazey.mp3",
-  "./audio/vygruzka_programm.mp3",
-  "./audio/proshchenie.mp3",
-  "./audio/era.mp3"
+  "./audio/radiance.mp3",
+  "./audio/era.mp3",
+  "./audio/starport.mp3"
 ];
 
 self.addEventListener("install", (e) => {

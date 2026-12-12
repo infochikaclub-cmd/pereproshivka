@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Настрой · ЧИКА</title>
-<meta name="description" content="Короткие аудиопрактики с живым голосом: утро, день и вечер. Нажми play — и пять минут тишины для себя.">
+<meta name="description" content="Короткие аудиопрактики с живым голосом: утро, день и вечер. Нажми play — и несколько минут тишины для себя.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ЧИКА · Настрой">
-<meta property="og:description" content="Утром — включиться, днём — выдохнуть, вечером — отпустить день. Аудиопрактики с живым голосом. Ничего устанавливать не нужно.">
+<meta property="og:description" content="Утром — включиться, днём — вернуть свою яркость, вечером — отпустить день. Аудиопрактики с живым голосом. Ничего устанавливать не нужно.">
 <meta property="og:image" content="https://infochikaclub-cmd.github.io/pereproshivka/hero.webp">
 <meta property="og:url" content="https://infochikaclub-cmd.github.io/pereproshivka/">
 <meta property="og:locale" content="ru_RU">
@@ -148,15 +148,38 @@
   /* «Как это работает» */
   details.how{margin-top:18px;border-radius:24px;
     background:rgba(21,12,42,.72);border:1px solid var(--line);overflow:hidden}
-  details.how summary{list-style:none;cursor:pointer;padding:15px 18px;
+  details.how summary{list-style:none;cursor:pointer;padding:15px 18px;min-height:48px;
     display:flex;justify-content:space-between;align-items:center;
     font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
+  details.how summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px}
   details.how summary::-webkit-details-marker{display:none}
   details.how summary::after{content:"▾";color:var(--violet);font-size:13px;transition:.3s}
   details.how[open] summary::after{transform:rotate(180deg)}
-  details.how .body{padding:0 18px 16px;font-size:12.5px;line-height:1.7;color:#c3b6de}
-  details.how .body p{margin:0 0 10px}
+  details.how .body{padding:0 18px 18px;font-size:14px;line-height:1.65;color:#c3b6de}
+  details.how .body p{margin:0 0 12px}
+  details.how .body p:last-child{margin-bottom:0}
   details.how .body b{color:var(--text);font-weight:600}
+  .chakraGuide{margin:16px 0 18px}
+  .chakraArt{width:100%;max-width:320px;margin:0 auto;border-radius:18px;overflow:hidden;
+    box-shadow:0 0 34px rgba(167,139,250,.16)}
+  .chakraArt img{display:block;width:100%;height:auto}
+  .chakraGuide figcaption{margin:12px 0 6px;text-align:center;font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  .chakraLegend{list-style:none;margin:0;padding:0}
+  .chakraLegend li{--chakra:#d8b4fe;display:grid;grid-template-columns:44px 1fr;gap:10px;
+    align-items:start;padding:9px 0;border-top:1px solid rgba(185,168,255,.13)}
+  .chakraLegend li:nth-child(2){--chakra:#818cf8}
+  .chakraLegend li:nth-child(3){--chakra:#60a5fa}
+  .chakraLegend li:nth-child(4){--chakra:#4ade80}
+  .chakraLegend li:nth-child(5){--chakra:#facc15}
+  .chakraLegend li:nth-child(6){--chakra:#fb923c}
+  .chakraLegend li:nth-child(7){--chakra:#f87171}
+  .chakraNum{display:flex;align-items:center;gap:6px;color:var(--chakra);
+    font-family:var(--head);font-size:18px;line-height:1.25}
+  .chakraNum::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;
+    background:var(--chakra);box-shadow:0 0 9px var(--chakra)}
+  .chakraLegend b{display:block;font-size:12.5px;line-height:1.4}
+  .chakraLegend li div span{display:block;margin-top:2px;font-size:12px;line-height:1.45;color:#c3b6de}
 
   /* Батарея 21 день */
   .battery{margin-top:20px;border-radius:24px;padding:16px 18px 18px;
@@ -278,8 +301,8 @@
 
   <div class="welcome" id="welcome" style="display:none">
     <h2>Ты здесь — и это уже начало</h2>
-    <p>Это <b>«Настрой»</b> — короткие аудиопрактики с живым голосом, а не роботом. Утром — включиться, днём — выдохнуть, вечером — отпустить день и заснуть.</p>
-    <p><b>Ничего не нужно устанавливать.</b> Просто нажми ▶ на практике ниже. Лучше в наушниках, глаза можно закрыть. Пять–восемь минут — и всё.</p>
+    <p>Это <b>«Настрой»</b> — короткие аудиопрактики с живым голосом, а не роботом. Утром — включиться, днём — вернуть свою яркость, вечером — отпустить день и заснуть.</p>
+    <p><b>Ничего не нужно устанавливать.</b> Просто нажми ▶ на практике ниже. Лучше в наушниках, глаза можно закрыть. Несколько минут — и всё.</p>
     <div class="wrow">
       <button class="wbtn" id="wStart">Начать практику</button>
       <button class="wbtn ghost" id="wHow">На экран телефона</button>
@@ -339,15 +362,17 @@
 
   <div class="lib fadein">
     <div class="libtitle">Ещё стежки</div>
-    <button class="librow" data-mode="energy"><span><b>Собрать искру</b><small>7:09 · собери энергию и вернись в свой центр</small></span><span class="libplay"><img src="images/icons/energy.webp" alt=""></span></button>
-    <button class="librow" data-mode="era"><span><b>Зажечь свою звезду</b><small>4:47 · настройся на свою новую эру</small></span><span class="libplay"><img src="images/icons/era.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="cord"><span><b>Освободить путь</b><small>скоро · отключи шум ленты и чужие голоса</small></span><span class="libplay"><img src="images/icons/cord.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="cleanse"><span><b>Распустить старый узор</b><small>скоро · отпусти убеждения, которые больше не твои</small></span><span class="libplay"><img src="images/icons/cleanse.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="forgive"><span><b>Чистое полотно</b><small>скоро · отпусти вину и освободи место для нового</small></span><span class="libplay"><img src="images/icons/forgive.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="reset" aria-disabled="true"><span><b>Перевести дух</b><small>скоро · выдохнуть и снова услышать себя</small></span><span class="libplay">скоро</span></button>
+    <button class="librow soon" data-mode="energy" aria-disabled="true"><span><b>Собрать искру</b><small>скоро · собери энергию и вернись в свой центр</small></span><span class="libplay"><img src="images/icons/energy.webp" alt=""></span></button>
+    <button class="librow" data-mode="era"><span><b>Зажечь свою звезду</b><small>настройся на свою новую эру</small></span><span class="libplay"><img src="images/icons/era.webp" alt=""></span></button>
+    <button class="librow" data-mode="starport"><span><b>Зарядка от звёзд</b><small>поток света для очищения и наполнения</small></span><span class="libplay"><img src="images/icons/starport.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="cord" aria-disabled="true"><span><b>Освободить путь</b><small>скоро · отключи шум ленты и чужие голоса</small></span><span class="libplay"><img src="images/icons/cord.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="cleanse" aria-disabled="true"><span><b>Распустить старый узор</b><small>скоро · отпусти убеждения, которые больше не твои</small></span><span class="libplay"><img src="images/icons/cleanse.webp" alt=""></span></button>
+    <button class="librow soon" data-mode="forgive" aria-disabled="true"><span><b>Чистое полотно</b><small>скоро · отпусти вину и освободи место для нового</small></span><span class="libplay"><img src="images/icons/forgive.webp" alt=""></span></button>
   </div>
 
   <div class="mark">✦</div>
-  <div class="foot">Утро и день — альфа 10 Гц · 528 Гц. Собрать искру — тета 6 Гц · 417 Гц.<br>Не заменяет врача. При головокружении — стоп.</div>
+  <div class="foot">Утро — 528 Гц и мягкий фон · Яркость — сигналы 963 Гц.<br>Не заменяет врача. Не слушай за рулём. При головокружении — стоп.</div>
 </div>
 
 <div class="shade" id="shade"></div>
@@ -368,24 +393,28 @@
   const TRACKS = {
     morning: "audio/morning.mp3",
     evening: "audio/evening.mp3",
-    day: "audio/day.mp3",
+    day: "audio/radiance.mp3",
+    reset: "audio/day.mp3",
     energy: "audio/vozvrat_energii.mp3",
     cord: "audio/obryv_svyazey.mp3",
     cleanse: "audio/vygruzka_programm.mp3",
     forgive: "audio/proshchenie.mp3",
-    era: "audio/era.mp3"
+    era: "audio/era.mp3",
+    starport: "audio/starport.mp3"
   };
   const META = {
     morning: { name: "Первый стежок", sub: "Проснись, настройся на день и начни его с себя.", dur: "07:03", total: 423 },
     evening: { name: "Вечерний узор", sub: "Отпусти день. Пусть обновление начнётся.", dur: "8:13", total: 493 },
-    day: { name: "Перевести дух", sub: "Несколько минут среди дня, чтобы выдохнуть и снова услышать себя.", dur: "04:03", total: 243 },
+    day: { name: "Яркость на максимум", sub: "Верни ощущение энергии, масштаба и права быть заметной.", dur: "09:14", total: 554 },
+    reset: { name: "Перевести дух", sub: "Несколько минут среди дня, чтобы выдохнуть и снова услышать себя.", dur: "04:03", total: 243 },
     energy: { name: "Собрать искру", sub: "Собери свою энергию и вернись в свой центр.", dur: "07:09", total: 429 },
     cord: { name: "Освободить путь", sub: "Отключи шум ленты и освободи место для себя.", dur: "04:18", total: 258 },
     cleanse: { name: "Распустить старый узор", sub: "Отпусти убеждения, которые больше тебе не нужны.", dur: "07:43", total: 463 },
     forgive: { name: "Чистое полотно", sub: "Отпусти вину и освободи место для нового.", dur: "04:06", total: 246 },
-    era: { name: "Зажечь свою звезду", sub: "Вступи в самую сильную и удачную эру своей жизни.", dur: "04:47", total: 287 }
+    era: { name: "Зажечь свою звезду", sub: "Вступи в самую сильную и удачную эру своей жизни.", dur: "06:08", total: 368 },
+    starport: { name: "Зарядка от звёзд", sub: "Поток света — для ощущения очищения, наполнения и внутреннего сияния.", dur: "05:57", total: 357 }
   };
-  const VOICE = { morning: true, day: true, energy: true, evening: true, cord: false, cleanse: false, forgive: false, era: true };
+  const VOICE = { morning: true, day: true, reset: false, energy: false, evening: true, cord: false, cleanse: false, forgive: false, era: true, starport: true };
   const HOW = {
     morning: [
       "<b>Почему именно утро.</b> Первые минуты после пробуждения мозг — как чистый лист: нейронные сети настраиваются на «частоту» дня. Кто задаёт её первым — тот и задаёт: эта практика или лента в телефоне.",
@@ -402,20 +431,46 @@
       "<b>Выход в сон.</b> После последней фразы музыка стихает плавно, около минуты — никаких обрывов. Можно заснуть прямо под практику."
     ],
     day: [
-      "<b>Дневная пауза.</b> Несколько минут среди дня, чтобы выдохнуть и снова услышать себя — вместо кофе и ленты.",
-      "<b>Тихие частоты.</b> Тон 528 Гц и ритм 10 Гц (альфа) — спокойное бодрствование: не расслабление до сна, а чистая головность.",
-      "<b>Короткая.</b> Можно на перерыве, в наушниках или без. Эффект — как стакан воды для ума."
+      "<b>Назначение.</b> Эта практика направлена на энергоёмкость тонких тел — в языке энергетических традиций это способность удерживать больше жизненной энергии и внутреннего света. Не просто почувствовать подъём на несколько минут, а постепенно научиться сохранять его в делах, творчестве и отношениях.",
+      { html: `<figure class="chakraGuide">
+        <div class="chakraArt"><img src="images/chakra_body.webp" width="800" height="800" loading="lazy" alt="Вышитый женский силуэт в медитативной позе: семь светящихся центров от макушки до основания позвоночника"></div>
+        <figcaption>Карта семи центров · сверху вниз</figcaption>
+        <ol class="chakraLegend">
+          <li><span class="chakraNum">07</span><div><b>Сахасрара · макушка</b><span>Единство, смысл, доверие миру.</span></div></li>
+          <li><span class="chakraNum">06</span><div><b>Аджна · межбровье</b><span>Интуиция, ясность, внутреннее видение.</span></div></li>
+          <li><span class="chakraNum">05</span><div><b>Вишуддха · горло</b><span>Самовыражение, голос, правда.</span></div></li>
+          <li><span class="chakraNum">04</span><div><b>Анахата · сердце</b><span>Любовь, принятие, тепло.</span></div></li>
+          <li><span class="chakraNum">03</span><div><b>Манипура · солнечное сплетение</b><span>Воля, уверенность, действие.</span></div></li>
+          <li><span class="chakraNum">02</span><div><b>Свадхистхана · низ живота</b><span>Творчество, желание, гибкость.</span></div></li>
+          <li><span class="chakraNum">01</span><div><b>Муладхара · основание позвоночника</b><span>Опора, безопасность, контакт с телом.</span></div></li>
+        </ol>
+      </figure>` },
+      "<b>Как это работает с телом.</b> Ты последовательно направляешь внимание от основания позвоночника к макушке. Это мягкая тренировка концентрации и самонаблюдения: можно замечать опору, дыхание, напряжение и ощущение присутствия. Ничего не нужно зажимать или форсировать.",
+      "<b>Семь огней.</b> Чакры здесь — символическая карта внимания, а не анатомические органы. В традиции последовательное наполнение центров связывают с выравниванием и укреплением тонкого тела. Представляй свет так, как получается: яркие образы или особые ощущения не обязательны.",
+      "<b>Расширение.</b> Позволь свету и своему ощущению присутствия стать больше — мягко, без напряжения и усилия.",
+      "<b>Три мягких сигнала.</b> Кристальные сигналы 963 Гц отмечают переходы между частями практики. Без ударной атаки.",
+      "<b>Фразы повтора.</b> Повторяй только мысленно, вслух ничего говорить не нужно. После каждой фразы есть время повторить её в своём темпе.",
+      "Выбери спокойное место, не слушай за рулём. Если стало некомфортно — открой глаза и останови практику."
     ],
-    energy: [
-      "<b>21 день.</b> Один день — один стежок. Пропустила — ничего страшного, продолжай: узор собирается стежок за стежком.",
-      "<b>Тета-ритм 6 Гц и тон 417 Гц.</b> Состояние глубокого расслабления, в котором легко принимать новое и отпускать старое.",
-      "<b>Чаша 417 Гц.</b> Между блоками — мягкий сигнал очищения и перемен.",
-      "<b>Фразы повтора.</b> Повторяй про себя вслед — это перезапись старых сценариев на новые."
-    ],
+    reset: ["<b>Скоро.</b> Эта практика закрыта до выхода новой версии."],
+    energy: ["<b>Скоро.</b> Эта практика закрыта до выхода новой версии."],
     era: [
-      "<b>Синергия с миром.</b> Практика-настройка на новый этап: ты и мир двигаетесь в одном ритме.",
-      "<b>Частота 963 Гц.</b> Тон сияния, «коронный центр» — между блоками звучат мягкие маркеры этой частоты.",
-      "<b>Фразы повтора.</b> Повторяй за мной про себя — новые установки закрепляются через 7–10 дней практики."
+      "<b>Назначение.</b> Настроиться на новый этап жизни и почувствовать своё направление — без спешки и необходимости заранее видеть весь путь.",
+      "<b>Волны света.</b> Представь вокруг себя тёплое пространство с разноцветными волнами. Это образ для внимания и воображения: позволь одной из них приблизиться и почувствуй её ритм так, как получается.",
+      "<b>Своя звезда.</b> Образ внутреннего света связывает практику с желаниями, целями и новыми возможностями. Не нужно заставлять себя что-то увидеть или почувствовать.",
+      "<b>Мысленные повторы.</b> Повторяй фразы только про себя, вслух ничего говорить не нужно. После каждой фразы есть спокойная пауза.",
+      "<b>Мягкое завершение.</b> После последней фразы музыка постепенно стихает. Пошевели пальцами и открывай глаза, когда будешь готова."
+    ],
+    starport: [
+      "<b>Что такое звёздный порт.</b> В авторской концепции это проход в глубине космоса, за пределами нашей Солнечной системы. Через него на Землю льётся поток чистейшей, мощнейшей космической энергии — не солнечной, а приходящей из других систем.",
+      "<b>Как оказаться под потоком.</b> Где именно находится порт, знать не нужно. В исходном тексте используется образ фантома — мысленного образа себя, своего тонкого тела. Для него не существует расстояний: представь себя под звёздным портом — и ты уже под его потоком.",
+      "<b>Насколько мощный поток.</b> Он сравнивается с мощным невидимым водопадом, который омывает со всех сторон и проходит насквозь. Только это не вода, а световая энергия. Несмотря на силу образа, поток не бьёт и не обжигает. Можно стоять, сидеть или лежать.",
+      "<b>Очищение и наполнение.</b> По замыслу практики свет очищает каждую клетку до ядра и протоплазмы, касается митохондрий — электростанций клеток — и всех систем тела. Конечный образ: тело чистое, наполненное силой и светящееся изнутри.",
+      "<b>Почему можно возвращаться.</b> В исходной концепции эта энергия очень интенсивна для человека и постепенно расходуется на восстановление, а состояние возвращается к привычному. Поэтому практику можно повторять ежедневно, возвращая себе ощущение чистоты и света.",
+      "<b>Своя картинка и результат.</b> Можно представить, как поток смывает тёмную воду, и она уходит через ступни в землю. Главное — держать в уме конечный результат: «Я чистая. Светящаяся вся насквозь. Как звезда».",
+      "<b>Короткая версия.</b> При слабости, тяжести или дискомфорте просто представь себя под этим потоком на тридцать секунд — в любом месте, без полной практики. Ничего искать и никуда мысленно лететь отдельно не нужно.",
+      "<b>Мысленные повторы и завершение.</b> Повторяй фразы только про себя, вслух ничего говорить не нужно. Паузы оставлены с запасом. В конце музыка постепенно растворяется в тишине.",
+      "<b>Важно.</b> Звёздный порт и клеточное очищение здесь — образы авторской энергетической практики, а не астрономический или медицинский факт."
     ],
     cord: ["<b>Скоро.</b> Эту настройку запишем голосом — откроется, когда будет готова."],
     cleanse: ["<b>Скоро.</b> Эту настройку запишем голосом — откроется, когда будет готова."],
@@ -641,11 +696,11 @@
     $("tag").textContent = isAuto ? "Сейчас" : "Практика";
     $("player").classList.toggle("locked", locked);
     $("locknote").style.display = locked ? "block" : "none";
-    const words = { morning: "Утро", day: "День", evening: "Вечер" };
+    const words = { morning: "Утренняя практика", day: "Дневная практика", evening: "Вечерняя практика" };
     $("nowWord").textContent = words[m] || meta.name;
     $("autoBtn").textContent = isAuto ? "авто" : "вернуть авто";
     $("autoBtn").onclick = () => setMode(autoMode(), true);
-    $("howBody").innerHTML = (HOW[m] || HOW.morning).map(s => "<p>" + s + "</p>").join("");
+    $("howBody").innerHTML = (HOW[m] || HOW.morning).map(s => typeof s === "string" ? "<p>" + s + "</p>" : s.html).join("");
     renderDone();
   }
 
@@ -851,9 +906,14 @@
   }
 
   $("hello").textContent = hello();
-  paint();
-  setInterval(paint, 60000);
   setMode(autoMode(), true);
+  paint();
+  setInterval(() => {
+    $("hello").textContent = hello();
+    const nextMode = autoMode();
+    if (isAuto && nextMode !== mode && !playing) setMode(nextMode, true);
+    paint();
+  }, 60000);
 })();
 </script>
 </body>
