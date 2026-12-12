@@ -1,4 +1,4 @@
-const CACHE = "chika-v47-iphone-install";
+const CACHE = "chika-v49-radiance-transparent";
 const ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,8 @@ const ASSETS = [
   "./images/guides/era.webp",
   "./images/guides/starport.webp",
   "./images/icons/energy.webp",
+  "./images/icons/reset.webp",
+  "./images/icons/radiance.webp",
   "./images/icons/era.webp",
   "./images/icons/starport.webp",
   "./images/icons/cord.webp",
