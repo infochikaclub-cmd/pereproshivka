@@ -10,6 +10,7 @@ manifest.webmanifest  — манифест PWA
 sw.js                 — офлайн-кеш
 hero.webp              — картинка наверху
 images/chakra_body.webp — схема семи энергетических центров
+images/guides/         — вышитые иллюстрации для блоков «Как это работает»
 images/icons/          — вышитые значки практик
 icon-192.png          — иконка
 icon-512.png          — иконка

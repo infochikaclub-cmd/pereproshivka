@@ -1,4 +1,4 @@
-const CACHE = "chika-v42-era-v3";
+const CACHE = "chika-v45-continuum";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,10 @@ const ASSETS = [
   "./images/wheel_logo.webp",
   "./images/ember.webp",
   "./images/chakra_body.webp",
+  "./images/guides/morning.webp",
+  "./images/guides/evening.webp",
+  "./images/guides/era.webp",
+  "./images/guides/starport.webp",
   "./images/icons/energy.webp",
   "./images/icons/era.webp",
   "./images/icons/starport.webp",
