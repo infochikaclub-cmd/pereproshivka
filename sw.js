@@ -1,4 +1,4 @@
-const CACHE = "chika-v46-radiance-always";
+const CACHE = "chika-v47-iphone-install";
 const ASSETS = [
   "./",
   "./index.html",

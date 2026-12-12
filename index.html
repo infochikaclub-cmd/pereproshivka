@@ -314,9 +314,13 @@
       <button class="wbtn ghost" id="wHow">На экран телефона</button>
     </div>
     <div class="steps" id="wSteps">
-      <b>Айфон:</b> открой ссылку в Safari → кнопка «Поделиться» → «На экран “Домой”».<br>
-      <b>Андроид:</b> открой в Chrome → меню ⋮ → «Добавить на главный экран».<br>
-      Появится иконка-колесо: открывается как приложение, работает даже без интернета после первого прослушивания.
+      <b>iPhone — только через Safari:</b><br>
+      1. Если ссылка открылась внутри мессенджера, через его меню выбери «Открыть в Safari».<br>
+      2. В Safari нажми «Поделиться».<br>
+      3. Прокрути список вниз → «На экран “Домой”» → «Добавить».<br>
+      <b>Если пункта нет:</b> в самом низу списка выбери «Редактировать действия» и добавь «На экран “Домой”».<br><br>
+      <b>Android:</b> открой в Chrome → меню ⋮ → «Добавить на главный экран».<br>
+      Появится иконка «Настрой»: сайт открывается как приложение и может работать без интернета после первого открытия.
     </div>
     <div class="wrow">
       <button class="wbtn ghost" id="wShare">Поделиться с подругой</button>
@@ -390,7 +394,7 @@
   <button class="setbtn" id="notifyBtn"><span><span class="ico">✦</span>Разрешить уведомления</span><small>браузерные, только если практика не сделана</small></button>
   <button class="setbtn" id="shareBtn"><span><span class="ico">✧</span>Поделиться с подругой</span><small>отправить ссылку на практики</small></button>
   <div class="sharehint" id="shareHint2"></div>
-  <button class="setbtn" id="installBtn" style="display:none"><span><span class="ico">⇩</span>Установить на телефон</span><small>иконка на домашний экран</small></button>
+  <button class="setbtn" id="installBtn"><span><span class="ico">⇩</span>На экран телефона</span><small>Safari на iPhone · Chrome на Android</small></button>
   <div class="foot2">Утро 5:00–11:00 · День 11:00–18:00 · Вечер после 18:00<br>Режим выбирается сам, всегда можно вернуть «авто».</div>
 </div>
 
@@ -860,17 +864,27 @@
   $("notifyBtn").onclick = notify;
 
   let deferredPrompt = null;
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (isStandalone) $("installBtn").style.display = "none";
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
     $("installBtn").style.display = "block";
   });
   $("installBtn").onclick = async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    try { await deferredPrompt.userChoice; } catch (e) {}
-    deferredPrompt = null;
-    $("installBtn").style.display = "none";
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (e) {}
+      deferredPrompt = null;
+      $("installBtn").style.display = "none";
+      return;
+    }
+    closePanel();
+    $("welcome").style.display = "block";
+    const steps = $("wSteps");
+    steps.classList.add("show");
+    $("wHow").textContent = "Скрыть инструкцию";
+    steps.scrollIntoView({ behavior: "smooth", block: "center" });
   };
   /* приветствие для новых гостей */
   const WELCOME_KEY = "perep_welcome_v1";
