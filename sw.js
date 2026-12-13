@@ -1,4 +1,4 @@
-const CACHE = "chika-v49-radiance-transparent";
+const CACHE = "chika-v55-range-seek";
 const ASSETS = [
   "./",
   "./index.html",
@@ -22,6 +22,7 @@ const ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./audio/morning.mp3",
+  "./audio/alarm_morning.mp3",
   "./audio/evening.mp3",
   "./audio/radiance.mp3",
   "./audio/era.mp3",
@@ -40,8 +41,32 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+async function audioRange(request, cached) {
+  if (cached && cached.status === 200) {
+    const buffer = await cached.arrayBuffer();
+    const match = /bytes=(\d+)-(\d*)/.exec(request.headers.get("range") || "");
+    if (match) {
+      const start = Number(match[1]);
+      const end = match[2] ? Math.min(Number(match[2]), buffer.byteLength - 1) : buffer.byteLength - 1;
+      if (start >= buffer.byteLength || end < start) {
+        return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + buffer.byteLength } });
+      }
+      const headers = new Headers(cached.headers);
+      headers.set("Content-Range", "bytes " + start + "-" + end + "/" + buffer.byteLength);
+      headers.set("Accept-Ranges", "bytes");
+      headers.set("Content-Length", String(end - start + 1));
+      return new Response(buffer.slice(start, end + 1), { status: 206, headers });
+    }
+  }
+  return fetch(request);
+}
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  if (e.request.headers.has("range")) {
+    e.respondWith(caches.match(e.request).then((hit) => audioRange(e.request, hit)));
+    return;
+  }
   const url = new URL(e.request.url);
   const isPage = e.request.mode === "navigate" || /(\/index\.html|\/sw\.js|\/manifest\.webmanifest|\/)$/.test(url.pathname);
   if (isPage) {

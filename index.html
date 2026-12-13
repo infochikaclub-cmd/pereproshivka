@@ -106,6 +106,11 @@
   .name{font-family:var(--head);font-size:30px;line-height:1.2;margin-top:12px;letter-spacing:.04em;
     color:#efe4ff;text-shadow:0 0 26px rgba(167,139,250,.4)}
   .sub{font-size:12.5px;color:#b9a9d9;margin-top:6px;letter-spacing:.05em;min-height:16px}
+  .headphoneHint{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;
+    max-width:340px;font-size:12px;line-height:1.5;text-align:center;color:#c3b6de}
+  .headphoneHint svg{flex:0 0 19px;width:19px;height:19px;color:var(--cyan)}
+  .headphoneHint b{color:var(--gold);font-weight:500}
+  .headphoneHint small{display:block;color:#b9a9d9;font-size:11px}
   .player.locked .playwrap{opacity:.55;filter:saturate(.4)}
   .locknote{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 
@@ -137,9 +142,20 @@
   .play svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
     width:30px;height:30px;fill:#2a1352;filter:drop-shadow(0 0 3px rgba(255,236,200,.95))}
 
-  .bar{margin-top:14px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-  .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#67e8f9);
-    transition:width .4s linear}
+  .bar{position:relative;margin-top:10px;height:44px;touch-action:none}
+  .fill{display:none}
+  .seek{position:static;width:100%;height:44px;margin:0;opacity:1;cursor:pointer;touch-action:none;
+    appearance:none;-webkit-appearance:none;background:transparent}
+  .seek::-webkit-slider-runnable-track{height:6px;border-radius:99px;
+    background:linear-gradient(90deg,#8b5cf6,#67e8f9)}
+  .seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.75);background:#d8f6ff;
+    box-shadow:0 0 10px rgba(103,232,249,.8)}
+  .seek::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#67e8f9)}
+  .seek::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.75);
+    background:#d8f6ff;box-shadow:0 0 10px rgba(103,232,249,.8)}
+  .seek:disabled{cursor:default;opacity:.45}
+  .seek:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:99px}
   .time{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
   .done{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
   .linkbtn{border:0;background:none;color:var(--violet);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
@@ -222,7 +238,7 @@
   .libplay svg{width:21px;height:21px;fill:none;stroke:#9be9ff;stroke-width:1.5;
     stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(103,232,249,.6))}
   .libplay .acc{stroke:#e8c98f;filter:drop-shadow(0 0 4px rgba(255,217,160,.6))}
-  .libplay img{width:100%;height:100%;object-fit:contain;display:block;
+  .libplay img{width:82%;height:82%;object-fit:contain;display:block;
     filter:drop-shadow(0 0 8px rgba(103,232,249,.25))}
   .librow:active .libplay{transform:scale(.92)}
   .librow.soon{opacity:.55;cursor:default}
@@ -253,6 +269,30 @@
   .setbtn small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
   .setbtn .ico{color:var(--cyan);margin-right:8px}
   .panel .foot2{margin-top:16px;font-size:11px;color:#6f6488;line-height:1.6;text-align:center}
+  .alarmForm{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .alarmForm>label{font-size:12px;color:var(--gold);letter-spacing:.05em}
+  .alarmLine{display:flex;gap:10px;margin-top:10px}
+  .alarmLine input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:12px;
+    border:1px solid rgba(167,139,250,.4);background:rgba(7,3,18,.7);color:var(--text);
+    font:inherit;font-size:16px;color-scheme:dark}
+  .alarmLine button{min-width:108px;min-height:44px;border-radius:12px;border:1px solid rgba(103,232,249,.45);
+    background:rgba(103,232,249,.10);color:#d8f6ff;font:inherit;cursor:pointer;transition:.2s}
+  .alarmLine button:hover{background:rgba(103,232,249,.18)}
+  .alarmStop{width:100%;min-height:44px;margin-top:10px;border-radius:12px;border:1px solid rgba(167,139,250,.35);
+    background:rgba(167,139,250,.06);color:var(--muted);font:inherit;cursor:pointer}
+  .alarmStatus{margin-top:9px;font-size:11px;line-height:1.55;color:var(--muted)}
+  .alarmGate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;
+    background:rgba(4,2,10,.78);backdrop-filter:blur(6px)}
+  .alarmGate[hidden]{display:none}
+  .alarmGateCard{width:min(340px,100%);padding:24px;border-radius:24px;text-align:center;
+    background:linear-gradient(160deg,#21103d,#100725);border:1px solid rgba(255,217,160,.35);
+    box-shadow:0 0 46px rgba(167,139,250,.25)}
+  .alarmGateCard h2{font-family:var(--head);font-weight:400;color:var(--gold);letter-spacing:.04em}
+  .alarmGateCard p{font-size:13px;line-height:1.65;color:#c3b6de}
+  .alarmGateActions{display:grid;gap:10px;margin-top:18px}
+  .alarmGateActions button{min-height:46px;border-radius:999px;font:inherit;cursor:pointer}
+  .alarmPrimary{border:1px solid rgba(103,232,249,.5);background:rgba(103,232,249,.14);color:#e5d9ff}
+  .alarmSecondary{border:0;background:none;color:var(--muted)}
 
   .mark{text-align:center;margin:26px 0 4px;color:var(--violet);font-size:20px;
     text-shadow:0 0 18px rgba(167,139,250,.7)}
@@ -354,8 +394,12 @@
       </button>
     </div>
     <div class="locknote" id="locknote" style="display:none">✦ запишем голосом — совсем скоро</div>
-    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="bar" id="seekBar"><div class="fill" id="fill"></div><input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Перемотка по практике" aria-valuetext="00:00"></div>
     <div class="time"><span id="cur">00:00</span><span id="total">05:00</span></div>
+    <div class="headphoneHint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/></svg>
+      <span><b>Практики лучше слушать в наушниках</b><small>Так вы лучше услышите низкий гул и бинауральный ритм.</small></span>
+    </div>
     <div class="due" id="due"></div>
   </div>
 
@@ -392,10 +436,30 @@
   <h3>Настройки</h3>
   <button class="setbtn" id="icsBtn"><span><span class="ico">◷</span>Напомнить в календарь</span><small>файл .ics на 21 день, утро и вечер</small></button>
   <button class="setbtn" id="notifyBtn"><span><span class="ico">✦</span>Разрешить уведомления</span><small>браузерные, только если практика не сделана</small></button>
+  <div class="alarmForm">
+    <label for="alarmTime">Мягкое пробуждение</label>
+    <div class="alarmLine">
+      <input id="alarmTime" type="time" value="07:30" aria-label="Время мягкого пробуждения">
+      <button id="alarmSet" type="button">Включить</button>
+    </div>
+    <button class="alarmStop" id="alarmStop" type="button" hidden>Выключить будильник</button>
+    <div class="alarmStatus" id="alarmStatus" role="status">Минута музыки → утренняя практика. Работает, пока приложение открыто.</div>
+  </div>
   <button class="setbtn" id="shareBtn"><span><span class="ico">✧</span>Поделиться с подругой</span><small>отправить ссылку на практики</small></button>
   <div class="sharehint" id="shareHint2"></div>
   <button class="setbtn" id="installBtn"><span><span class="ico">⇩</span>На экран телефона</span><small>Safari на iPhone · Chrome на Android</small></button>
   <div class="foot2">Утро 5:00–11:00 · День 11:00–18:00 · Вечер после 18:00<br>Режим выбирается сам, всегда можно вернуть «авто».</div>
+</div>
+
+<div class="alarmGate" id="alarmGate" hidden role="dialog" aria-modal="true" aria-labelledby="alarmGateTitle">
+  <div class="alarmGateCard">
+    <h2 id="alarmGateTitle">Пора проснуться</h2>
+    <p>Сначала прозвучит минута мягкой музыки, затем начнётся утренняя практика.</p>
+    <div class="alarmGateActions">
+      <button class="alarmPrimary" id="alarmStart" type="button">Включить пробуждение</button>
+      <button class="alarmSecondary" id="alarmDismiss" type="button">Позже</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -403,6 +467,7 @@
   const $ = (id) => document.getElementById(id);
   const TRACKS = {
     morning: "audio/morning.mp3",
+    alarm: "audio/alarm_morning.mp3",
     evening: "audio/evening.mp3",
     day: "audio/radiance.mp3",
     reset: "audio/day.mp3",
@@ -414,8 +479,9 @@
     starport: "audio/starport.mp3"
   };
   const META = {
-    morning: { name: "Первый стежок", sub: "Проснись, настройся на день и начни его с себя.", dur: "07:03", total: 423 },
-    evening: { name: "Вечерний узор", sub: "Отпусти день. Пусть обновление начнётся.", dur: "8:13", total: 493 },
+    morning: { name: "Первый стежок", sub: "Проснись, настройся на день и начни его с себя.", dur: "06:58", total: 418 },
+    alarm: { name: "Мягкое пробуждение", sub: "Сначала музыка, затем утренняя практика.", dur: "07:54", total: 474 },
+    evening: { name: "Вечерний узор", sub: "Отпусти день. Пусть обновление начнётся.", dur: "08:10", total: 490 },
     day: { name: "Яркость на максимум", sub: "Верни ощущение энергии, масштаба и права быть заметной.", dur: "09:14", total: 554 },
     reset: { name: "Перевести дух", sub: "Несколько минут среди дня, чтобы выдохнуть и снова услышать себя.", dur: "04:03", total: 243 },
     energy: { name: "Собрать искру", sub: "Собери свою энергию и вернись в свой центр.", dur: "07:09", total: 429 },
@@ -425,7 +491,7 @@
     era: { name: "Зажечь свою звезду", sub: "Вступи в самую сильную и удачную эру своей жизни.", dur: "06:08", total: 368 },
     starport: { name: "Зарядка от звёзд", sub: "Поток света — для ощущения очищения, наполнения и внутреннего сияния.", dur: "05:57", total: 357 }
   };
-  const VOICE = { morning: true, day: true, reset: false, energy: false, evening: true, cord: false, cleanse: false, forgive: false, era: true, starport: true };
+  const VOICE = { morning: true, alarm: true, day: true, reset: false, energy: false, evening: true, cord: false, cleanse: false, forgive: false, era: true, starport: true };
   const practiceArt = (name, alt, caption) => ({ html: `<figure class="practiceArt">
     <div class="artFrame"><img src="images/guides/${name}.webp" width="1200" height="800" loading="lazy" decoding="async" alt="${alt}"></div>
     <figcaption>${caption}</figcaption>
@@ -438,6 +504,13 @@
       "<b>Тихие частоты.</b> Под голосом — мягкий тон 528 Гц, а в наушниках — едва уловимый ритм 10 Гц (альфа): ум спокоен и легко принимает новое. Не магия — настройка, как камертон.",
       "<b>Фразы повтора.</b> Повторяй про себя вслед. Через 7–10 дней мозг начинает подставлять новые фразы вместо старых сценариев — даже когда ты не практикуешь.",
       "Это не медицина: если кружится голова — просто открой глаза."
+    ],
+    alarm: [
+      "<b>Мягкое пробуждение.</b> Первые шестьдесят секунд звучит только музыка и тихий фон — время открыть глаза, прийти в себя и надеть наушники, если они удобны.",
+      practiceArt("morning", "Вышитый золотой путь к рассвету — образ мягкого пробуждения", "Сначала музыка · затем утренняя практика"),
+      "<b>Дальше без разрыва.</b> После музыкальной минуты начинается утренняя практика с живым голосом. Её можно слушать и без наушников.",
+      "<b>Перемотка.</b> Если захочется начать не сначала, ползунок под кнопкой плеера можно двигать пальцем, мышью или клавишами со стрелками.",
+      "<b>Важно.</b> Это будильник в открытом приложении, а не системный будильник iPhone. Оставьте «Настрой» открытым и проверьте громкость. Если браузер запретит автозапуск, на экране появится кнопка включения."
     ],
     evening: [
       "<b>Почему вечер.</b> Во сне мозг перезаписывает день — и закрепляет то, что услышал последним. Практика задаёт, что он усвоит за ночь.",
@@ -693,12 +766,62 @@
     if (!p) $("playwrap").style.setProperty("--lvl", 0);
   }
 
+  let seekDragging = false, pendingSeek = null;
+  function updateSeek(current, duration) {
+    const safeDuration = duration > 0 ? duration : META[mode].total;
+    if (!seekDragging) $("seek").value = Math.round(Math.min(1, Math.max(0, current / safeDuration)) * 1000);
+    $("seek").setAttribute("aria-valuetext", fmt(current) + " из " + fmt(safeDuration));
+  }
+  function seekToFraction(fraction) {
+    if (!audio) return;
+    if (!isFinite(audio.duration) || audio.duration <= 0) { pendingSeek = fraction; return; }
+    const ratio = Math.min(1, Math.max(0, fraction));
+    pendingSeek = null;
+    audio.currentTime = audio.duration * ratio;
+    $("seek").value = Math.round(ratio * 1000);
+    $("cur").textContent = fmt(audio.currentTime);
+    $("fill").style.width = (ratio * 100) + "%";
+    ring(ratio);
+    updateSeek(audio.currentTime, audio.duration);
+  }
+  $("seek").addEventListener("input", (event) => {
+    seekToFraction(Number(event.target.value) / 1000);
+  });
+  function pointerFraction(event) {
+    const rect = $("seekBar").getBoundingClientRect();
+    return (event.clientX - rect.left) / rect.width;
+  }
+  $("seekBar").addEventListener("pointerdown", (event) => {
+    if ($("seek").disabled) return;
+    event.preventDefault();
+    seekDragging = true;
+    try { $("seekBar").setPointerCapture(event.pointerId); } catch (e) {}
+    seekToFraction(pointerFraction(event));
+  });
+  $("seekBar").addEventListener("pointermove", (event) => {
+    if (seekDragging) seekToFraction(pointerFraction(event));
+  });
+  $("seekBar").addEventListener("pointerup", (event) => {
+    if (!seekDragging) return;
+    seekToFraction(pointerFraction(event));
+    seekDragging = false;
+  });
+  $("seekBar").addEventListener("pointercancel", () => { seekDragging = false; });
+  $("seek").addEventListener("keydown", () => { seekDragging = true; });
+  $("seek").addEventListener("keyup", () => { seekDragging = false; });
+  $("seek").addEventListener("change", () => { seekDragging = false; });
+  $("seek").addEventListener("blur", () => { seekDragging = false; });
+  window.addEventListener("pointerup", () => { seekDragging = false; });
+
   function reset() {
     if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
     playing = false;
+    seekDragging = false;
+    pendingSeek = null;
     setIcon(false);
     $("fill").style.width = "0%";
     $("cur").textContent = "00:00";
+    updateSeek(0, META[mode].total);
     ring(0);
   }
 
@@ -708,6 +831,7 @@
     isAuto = auto !== false;
     const meta = META[m];
     const locked = !VOICE[m];
+    $("seek").disabled = locked;
     $("name").textContent = meta.name;
     $("sub").textContent = locked ? meta.sub : meta.sub;
     $("dur").textContent = meta.dur;
@@ -727,6 +851,13 @@
     if (audio) return;
     audio = new Audio(TRACKS[mode]);
     audio.preload = "auto";
+    audio.addEventListener("loadedmetadata", () => {
+      if (pendingSeek !== null) {
+        const fraction = pendingSeek;
+        pendingSeek = null;
+        seekToFraction(fraction);
+      }
+    });
     audio.addEventListener("timeupdate", () => {
       const a = audio;
       if (!a) return;
@@ -735,12 +866,15 @@
       $("total").textContent = fmt(d);
       $("fill").style.width = Math.min(100, (a.currentTime / d) * 100) + "%";
       ring(a.currentTime / d);
+      updateSeek(a.currentTime, d);
     });
     audio.addEventListener("ended", () => {
       playing = false; setIcon(false);
       $("fill").style.width = "100%";
       ring(1);
-      mark(mode);
+      const d = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : META[mode].total;
+      updateSeek(d, d);
+      mark(mode === "alarm" ? "morning" : mode);
     });
   }
 
@@ -773,12 +907,12 @@
   }
 
   function toggle() {
-    if (!VOICE[mode]) return;
+    if (!VOICE[mode]) return Promise.resolve(false);
     ensureAudio();
     wireLevel();
-    if (playing) { audio.pause(); playing = false; setIcon(false); return; }
-    audio.play().then(() => { playing = true; setIcon(true); })
-      .catch(() => { $("sub").textContent = "нажми ещё раз"; });
+    if (playing) { audio.pause(); playing = false; setIcon(false); return Promise.resolve(false); }
+    return audio.play().then(() => { playing = true; setIcon(true); return true; })
+      .catch(() => { $("sub").textContent = "нажми ещё раз"; return false; });
   }
 
   function renderDone() {
@@ -886,6 +1020,108 @@
     $("wHow").textContent = "Скрыть инструкцию";
     steps.scrollIntoView({ behavior: "smooth", block: "center" });
   };
+
+  /* Мягкое пробуждение: одноразовый будильник в открытом приложении */
+  const ALARM_KEY = "chika_soft_alarm_v1";
+  let alarmTimer = null;
+  function alarmData() { return read(ALARM_KEY, { enabled: false, time: "07:30", at: null }); }
+  function nextAlarmTime(time) {
+    const parts = time.split(":").map(Number);
+    const at = new Date();
+    at.setHours(parts[0], parts[1], 0, 0);
+    if (at.getTime() <= Date.now()) at.setDate(at.getDate() + 1);
+    return at.getTime();
+  }
+  function syncAlarmUI() {
+    const alarm = alarmData();
+    $("alarmTime").value = alarm.time || "07:30";
+    $("alarmStop").hidden = !alarm.enabled;
+    $("alarmSet").textContent = alarm.enabled ? "Изменить" : "Включить";
+    $("alarmStatus").textContent = alarm.enabled
+      ? "Будильник на " + alarm.time + ". Оставьте приложение открытым."
+      : "Минута музыки → утренняя практика. Работает, пока приложение открыто.";
+  }
+  function scheduleAlarm() {
+    if (alarmTimer) clearTimeout(alarmTimer);
+    alarmTimer = null;
+    const alarm = alarmData();
+    if (!alarm.enabled || !alarm.at) return;
+    const remaining = alarm.at - Date.now();
+    if (remaining >= 0) {
+      alarmTimer = setTimeout(triggerAlarm, Math.min(remaining, 2147483646));
+    } else if (remaining > -15 * 60 * 1000) {
+      alarmTimer = setTimeout(triggerAlarm, 500);
+    } else {
+      alarm.enabled = false;
+      store(ALARM_KEY, alarm);
+      syncAlarmUI();
+    }
+  }
+  function setAlarm() {
+    const time = $("alarmTime").value;
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+      $("alarmStatus").textContent = "Выберите время пробуждения.";
+      return;
+    }
+    store(ALARM_KEY, { enabled: true, time: time, at: nextAlarmTime(time) });
+    syncAlarmUI();
+    scheduleAlarm();
+    closePanel();
+  }
+  function stopAlarm() {
+    const alarm = alarmData();
+    alarm.enabled = false;
+    alarm.at = null;
+    store(ALARM_KEY, alarm);
+    if (alarmTimer) clearTimeout(alarmTimer);
+    alarmTimer = null;
+    if (mode === "alarm" && audio) {
+      try { audio.pause(); } catch (e) {}
+      playing = false;
+      setIcon(false);
+    }
+    syncAlarmUI();
+  }
+  function showAlarmGate() {
+    $("alarmGate").hidden = false;
+    $("alarmStart").focus();
+  }
+  function hideAlarmGate() { $("alarmGate").hidden = true; }
+  function triggerAlarm() {
+    if (alarmTimer) clearTimeout(alarmTimer);
+    alarmTimer = null;
+    const alarm = alarmData();
+    if (!alarm.enabled) return;
+    alarm.enabled = false;
+    store(ALARM_KEY, alarm);
+    syncAlarmUI();
+    setMode("alarm", false);
+    closePanel();
+    Promise.resolve(toggle()).then((started) => {
+      if (!started) showAlarmGate();
+    });
+  }
+  $("alarmSet").onclick = setAlarm;
+  $("alarmStop").onclick = stopAlarm;
+  $("alarmStart").onclick = () => {
+    setMode("alarm", false);
+    Promise.resolve(toggle()).then((started) => {
+      if (started) hideAlarmGate();
+    });
+  };
+  $("alarmDismiss").onclick = hideAlarmGate;
+  $("alarmGate").onclick = (event) => {
+    if (event.target === $("alarmGate")) hideAlarmGate();
+  };
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !$("alarmGate").hidden) hideAlarmGate();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) scheduleAlarm();
+  });
+  syncAlarmUI();
+  scheduleAlarm();
+
   /* приветствие для новых гостей */
   const WELCOME_KEY = "perep_welcome_v1";
   if (!read(WELCOME_KEY, false)) $("welcome").style.display = "block";
