@@ -18,7 +18,7 @@ audio/morning.mp3     — утро, 7:02
 audio/alarm_morning.mp3 — мягкое пробуждение: музыкальная минута + утро, 7:58
 audio/evening.mp3     — вечер, 8:10
 audio/radiance.mp3    — день, «Яркость на максимум», 9:14
-audio/energy.mp3      — «Собрать искру», 8:27
+audio/energy.mp3      — «Собрать искру», 8:16
 audio/era.mp3         — «Зажечь свою звезду», 6:08
 audio/starport.mp3    — «Зарядка от звёзд», 5:57
 ```
