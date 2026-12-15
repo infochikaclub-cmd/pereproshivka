@@ -1,4 +1,4 @@
-const CACHE = "chika-v56-morning-v63";
+const CACHE = "chika-v57-energy-player";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,6 +25,7 @@ const ASSETS = [
   "./audio/alarm_morning.mp3",
   "./audio/evening.mp3",
   "./audio/radiance.mp3",
+  "./audio/energy.mp3",
   "./audio/era.mp3",
   "./audio/starport.mp3"
 ];

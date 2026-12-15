@@ -181,6 +181,8 @@
   .practiceArt img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
   .practiceArt figcaption{margin-top:10px;text-align:center;font-size:11px;line-height:1.5;
     color:var(--muted);letter-spacing:.04em}
+  .energyGuide .artFrame{max-width:320px;margin:0 auto}
+  .energyGuide img{aspect-ratio:1;object-fit:contain}
   .chakraGuide{margin:16px 0 18px}
   .chakraArt{width:100%;max-width:320px;margin:0 auto;border-radius:18px;overflow:hidden;
     box-shadow:0 0 34px rgba(167,139,250,.16)}
@@ -419,8 +421,8 @@
     <button class="librow" data-mode="day"><span><b>Яркость на максимум</b><small>энергия, масштаб и право быть заметной</small></span><span class="libplay"><img src="images/icons/radiance.webp" alt=""></span></button>
     <button class="librow" data-mode="era"><span><b>Зажечь свою звезду</b><small>настройся на свою новую эру</small></span><span class="libplay"><img src="images/icons/era.webp" alt=""></span></button>
     <button class="librow" data-mode="starport"><span><b>Зарядка от звёзд</b><small>поток света для очищения и наполнения</small></span><span class="libplay"><img src="images/icons/starport.webp" alt=""></span></button>
+    <button class="librow" data-mode="energy"><span><b>Собрать искру</b><small>верни свою энергию и соберись в своём центре</small></span><span class="libplay"><img src="images/icons/energy.webp" alt=""></span></button>
     <button class="librow soon" data-mode="reset" aria-disabled="true"><span><b>Перевести дух</b><small>скоро · выдохнуть и снова услышать себя</small></span><span class="libplay"><img src="images/icons/reset.webp" alt=""></span></button>
-    <button class="librow soon" data-mode="energy" aria-disabled="true"><span><b>Собрать искру</b><small>скоро · собери энергию и вернись в свой центр</small></span><span class="libplay"><img src="images/icons/energy.webp" alt=""></span></button>
     <button class="librow soon" data-mode="cord" aria-disabled="true"><span><b>Освободить путь</b><small>скоро · отключи шум ленты и чужие голоса</small></span><span class="libplay"><img src="images/icons/cord.webp" alt=""></span></button>
     <button class="librow soon" data-mode="cleanse" aria-disabled="true"><span><b>Распустить старый узор</b><small>скоро · отпусти убеждения, которые больше не твои</small></span><span class="libplay"><img src="images/icons/cleanse.webp" alt=""></span></button>
     <button class="librow soon" data-mode="forgive" aria-disabled="true"><span><b>Чистое полотно</b><small>скоро · отпусти вину и освободи место для нового</small></span><span class="libplay"><img src="images/icons/forgive.webp" alt=""></span></button>
@@ -471,7 +473,7 @@
     evening: "audio/evening.mp3",
     day: "audio/radiance.mp3",
     reset: "audio/day.mp3",
-    energy: "audio/vozvrat_energii.mp3",
+    energy: "audio/energy.mp3",
     cord: "audio/obryv_svyazey.mp3",
     cleanse: "audio/vygruzka_programm.mp3",
     forgive: "audio/proshchenie.mp3",
@@ -484,14 +486,14 @@
     evening: { name: "Вечерний узор", sub: "Отпусти день. Пусть обновление начнётся.", dur: "08:10", total: 490 },
     day: { name: "Яркость на максимум", sub: "Верни ощущение энергии, масштаба и права быть заметной.", dur: "09:14", total: 554 },
     reset: { name: "Перевести дух", sub: "Несколько минут среди дня, чтобы выдохнуть и снова услышать себя.", dur: "04:03", total: 243 },
-    energy: { name: "Собрать искру", sub: "Собери свою энергию и вернись в свой центр.", dur: "07:09", total: 429 },
+    energy: { name: "Собрать искру", sub: "Верни свою энергию и соберись в своём центре.", dur: "08:27", total: 507 },
     cord: { name: "Освободить путь", sub: "Отключи шум ленты и освободи место для себя.", dur: "04:18", total: 258 },
     cleanse: { name: "Распустить старый узор", sub: "Отпусти убеждения, которые больше тебе не нужны.", dur: "07:43", total: 463 },
     forgive: { name: "Чистое полотно", sub: "Отпусти вину и освободи место для нового.", dur: "04:06", total: 246 },
     era: { name: "Зажечь свою звезду", sub: "Вступи в самую сильную и удачную эру своей жизни.", dur: "06:08", total: 368 },
     starport: { name: "Зарядка от звёзд", sub: "Поток света — для ощущения очищения, наполнения и внутреннего сияния.", dur: "05:57", total: 357 }
   };
-  const VOICE = { morning: true, alarm: true, day: true, reset: false, energy: false, evening: true, cord: false, cleanse: false, forgive: false, era: true, starport: true };
+  const VOICE = { morning: true, alarm: true, day: true, reset: false, energy: true, evening: true, cord: false, cleanse: false, forgive: false, era: true, starport: true };
   const practiceArt = (name, alt, caption) => ({ html: `<figure class="practiceArt">
     <div class="artFrame"><img src="images/guides/${name}.webp" width="1200" height="800" loading="lazy" decoding="async" alt="${alt}"></div>
     <figcaption>${caption}</figcaption>
@@ -543,7 +545,15 @@
       "Выбери спокойное место, не слушай за рулём. Если стало некомфортно — открой глаза и останови практику."
     ],
     reset: ["<b>Скоро.</b> Эта практика закрыта до выхода новой версии."],
-    energy: ["<b>Скоро.</b> Эта практика закрыта до выхода новой версии."],
+    energy: [
+      "<b>Назначение.</b> Вернуть своё внимание и ощущение силы в собственный центр — когда много отдала, рассеялась или потеряла внутреннюю опору. Здесь не нужно забирать что-то у других: ты возвращаешь только своё.",
+      { html: `<figure class="practiceArt energyGuide"><div class="artFrame"><img src="images/ember.webp" width="512" height="512" loading="lazy" decoding="async" alt="Светящаяся золотая искра из вышитых нитей — образ возвращающейся внутренней силы"></div><figcaption>Искра · возвращение своей энергии</figcaption></figure>` },
+      "<b>Маленькие искры.</b> Представь свою энергию как искры света, которые помнят дорогу домой. На вдохе они приближаются, на выдохе мягко собираются в центре тела. Это образ для внимания, а не требование что-то особенное почувствовать.",
+      "<b>Твоё право.</b> В центре практики — право распоряжаться собственной силой, принять свой потенциал и выйти из сценариев, которые вредят тебе. Сила здесь спокойная и твёрдая, без агрессии и нажима.",
+      "<b>Мысленные повторы.</b> Повторяй фразы только про себя, вслух ничего говорить не нужно. После каждой оставлено достаточно времени, чтобы проговорить её в своём темпе.",
+      "<b>Тихий фон.</b> Под голосом и музыкой непрерывно звучат мягкий тон 417 Гц и бинауральная пара 200/206 Гц. Три бережных сигнала 417 Гц отмечают переходы — без ударной атаки. Для разделения каналов лучше использовать наушники.",
+      "<b>Завершение.</b> После последней фразы музыка постепенно растворяется в тишине. Если стало некомфортно, просто открой глаза и останови практику."
+    ],
     era: [
       "<b>Назначение.</b> Настроиться на новый этап жизни и почувствовать своё направление — без спешки и необходимости заранее видеть весь путь.",
       practiceArt("era", "Сияющая вышитая звезда с золотым центром среди фиолетовых и голубых волн, над открывающимся путём", "Своя звезда · направление и внутренний свет"),
@@ -813,9 +823,103 @@
   $("seek").addEventListener("blur", () => { seekDragging = false; });
   window.addEventListener("pointerup", () => { seekDragging = false; });
 
+  /* Системный медиаплеер: звук идёт напрямую из HTMLAudioElement,
+     без Web Audio API, который мобильная ОС может усыпить вместе со страницей. */
+  const PLAYER_KEY = "chika_player_position_v1";
+  let wakeLock = null, lastPositionSave = 0;
+
+  function syncMediaPlayback() {
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.playbackState = audio && playing ? "playing" : audio ? "paused" : "none";
+    }
+  }
+  function syncMediaPosition(a) {
+    a = a || audio;
+    if (!a || !("mediaSession" in navigator) || !navigator.mediaSession.setPositionState) return;
+    if (!isFinite(a.duration) || a.duration <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: a.duration,
+        playbackRate: a.playbackRate || 1,
+        position: Math.min(a.duration, Math.max(0, a.currentTime))
+      });
+    } catch (e) {}
+  }
+  function syncMediaMetadata() {
+    if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: META[mode].name,
+        artist: "ЧИКА · Настрой",
+        album: "Аудиопрактики",
+        artwork: [
+          { src: new URL("images/ember.webp", location.href).href, sizes: "512x512", type: "image/webp" },
+          { src: new URL("icon-512.png", location.href).href, sizes: "512x512", type: "image/png" }
+        ]
+      });
+    } catch (e) {}
+  }
+  if ("mediaSession" in navigator) {
+    const handlers = {
+      play: () => playAudio(),
+      pause: () => pauseAudio(),
+      seekbackward: (details) => {
+        if (audio) seekToFraction((audio.currentTime - (details.seekOffset || 10)) / audio.duration);
+      },
+      seekforward: (details) => {
+        if (audio) seekToFraction((audio.currentTime + (details.seekOffset || 10)) / audio.duration);
+      },
+      seekto: (details) => {
+        if (audio && isFinite(details.seekTime)) seekToFraction(details.seekTime / audio.duration);
+      }
+    };
+    Object.keys(handlers).forEach((name) => {
+      try { navigator.mediaSession.setActionHandler(name, handlers[name]); } catch (e) {}
+    });
+  }
+
+  async function keepScreenAwake() {
+    if (!("wakeLock" in navigator) || wakeLock || document.hidden || !playing) return;
+    try {
+      const lock = await navigator.wakeLock.request("screen");
+      if (!playing || document.hidden) { await lock.release(); return; }
+      wakeLock = lock;
+      lock.addEventListener("release", () => { if (wakeLock === lock) wakeLock = null; });
+    } catch (e) {}
+  }
+  function releaseWakeLock() {
+    const lock = wakeLock;
+    wakeLock = null;
+    if (lock) lock.release().catch(() => {});
+  }
+  function savePosition(force) {
+    if (!audio || !VOICE[mode]) return;
+    const now = Date.now();
+    if (!force && now - lastPositionSave < 4000) return;
+    lastPositionSave = now;
+    store(PLAYER_KEY, {
+      mode: mode,
+      position: audio.currentTime,
+      duration: isFinite(audio.duration) ? audio.duration : META[mode].total,
+      wasPlaying: playing && !audio.paused,
+      updatedAt: now
+    });
+  }
+  function restorePlayer(saved) {
+    if (!saved || !VOICE[saved.mode] || !(saved.position > 1)) return;
+    if (Date.now() - saved.updatedAt > 7 * 86400000) return;
+    ensureAudio();
+    seekToFraction(saved.position / (saved.duration || META[mode].total));
+    $("sub").textContent = (saved.wasPlaying ? "Нажми «Играть», чтобы продолжить с " : "Можно продолжить с ") + fmt(saved.position);
+  }
+
   function reset() {
-    if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
+    const previous = audio;
+    audio = null;
+    if (previous) { try { previous.pause(); } catch (e) {} }
     playing = false;
+    releaseWakeLock();
+    syncMediaPlayback();
     seekDragging = false;
     pendingSeek = null;
     setIcon(false);
@@ -826,6 +930,7 @@
   }
 
   function setMode(m, auto) {
+    savePosition(true);
     reset();
     mode = m;
     isAuto = auto !== false;
@@ -833,7 +938,7 @@
     const locked = !VOICE[m];
     $("seek").disabled = locked;
     $("name").textContent = meta.name;
-    $("sub").textContent = locked ? meta.sub : meta.sub;
+    $("sub").textContent = meta.sub;
     $("dur").textContent = meta.dur;
     $("total").textContent = meta.dur;
     $("tag").textContent = isAuto ? "Сейчас" : "Практика";
@@ -844,75 +949,105 @@
     $("autoBtn").textContent = isAuto ? "авто" : "вернуть авто";
     $("autoBtn").onclick = () => setMode(autoMode(), true);
     $("howBody").innerHTML = (HOW[m] || HOW.morning).map(s => typeof s === "string" ? "<p>" + s + "</p>" : s.html).join("");
+    syncMediaMetadata();
     renderDone();
   }
 
   function ensureAudio() {
     if (audio) return;
-    audio = new Audio(TRACKS[mode]);
-    audio.preload = "auto";
-    audio.addEventListener("loadedmetadata", () => {
+    const a = new Audio(TRACKS[mode]);
+    audio = a;
+    a.preload = "auto";
+    a.setAttribute("playsinline", "");
+    a.setAttribute("webkit-playsinline", "");
+    a.addEventListener("loadedmetadata", () => {
+      if (a !== audio) return;
       if (pendingSeek !== null) {
         const fraction = pendingSeek;
         pendingSeek = null;
         seekToFraction(fraction);
       }
+      syncMediaPosition(a);
     });
-    audio.addEventListener("timeupdate", () => {
-      const a = audio;
-      if (!a) return;
+    a.addEventListener("timeupdate", () => {
+      if (a !== audio) return;
       const d = (isFinite(a.duration) && a.duration > 0) ? a.duration : META[mode].total;
       $("cur").textContent = fmt(a.currentTime);
       $("total").textContent = fmt(d);
       $("fill").style.width = Math.min(100, (a.currentTime / d) * 100) + "%";
       ring(a.currentTime / d);
       updateSeek(a.currentTime, d);
+      syncMediaPosition(a);
+      savePosition(false);
     });
-    audio.addEventListener("ended", () => {
-      playing = false; setIcon(false);
+    a.addEventListener("play", () => {
+      if (a !== audio) return;
+      playing = true;
+      setIcon(true);
+      syncMediaPlayback();
+      keepScreenAwake();
+    });
+    a.addEventListener("pause", () => {
+      if (a !== audio) return;
+      playing = false;
+      setIcon(false);
+      releaseWakeLock();
+      syncMediaPlayback();
+      savePosition(true);
+    });
+    a.addEventListener("seeked", () => { if (a === audio) syncMediaPosition(a); });
+    a.addEventListener("error", () => {
+      if (a !== audio) return;
+      playing = false;
+      setIcon(false);
+      releaseWakeLock();
+      syncMediaPlayback();
+      $("sub").textContent = "Не удалось загрузить практику. Проверь соединение и нажми ещё раз.";
+    });
+    a.addEventListener("ended", () => {
+      if (a !== audio) return;
+      playing = false;
+      setIcon(false);
+      releaseWakeLock();
+      syncMediaPlayback();
+      store(PLAYER_KEY, undefined);
       $("fill").style.width = "100%";
       ring(1);
-      const d = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : META[mode].total;
+      const d = (isFinite(a.duration) && a.duration > 0) ? a.duration : META[mode].total;
       updateSeek(d, d);
       mark(mode === "alarm" ? "morning" : mode);
     });
   }
 
-  /* искра откликается на громкость голоса */
-  let actx = null, analyser = null, wiredEl = null;
-  function wireLevel() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC || !audio) return;
-    try {
-      if (!actx) actx = new AC();
-      if (actx.state === "suspended") actx.resume();
-      if (wiredEl !== audio) {
-        const src = actx.createMediaElementSource(audio);
-        if (!analyser) { analyser = actx.createAnalyser(); analyser.fftSize = 512; }
-        src.connect(analyser); analyser.connect(actx.destination);
-        wiredEl = audio;
-        const data = new Uint8Array(analyser.frequencyBinCount);
-        const loop = () => {
-          if (!analyser) return;
-          analyser.getByteTimeDomainData(data);
-          let sum = 0, n = 0;
-          for (let i = 0; i < data.length; i += 4) { const v = (data[i] - 128) / 128; sum += v * v; n++; }
-          const lvl = Math.min(1, Math.sqrt(sum / Math.max(1, n)) * 3.4);
-          $("playwrap").style.setProperty("--lvl", lvl.toFixed(3));
-          requestAnimationFrame(loop);
-        };
-        loop();
-      }
-    } catch (e) {}
-  }
-
-  function toggle() {
+  function playAudio() {
     if (!VOICE[mode]) return Promise.resolve(false);
     ensureAudio();
-    wireLevel();
-    if (playing) { audio.pause(); playing = false; setIcon(false); return Promise.resolve(false); }
-    return audio.play().then(() => { playing = true; setIcon(true); return true; })
-      .catch(() => { $("sub").textContent = "нажми ещё раз"; return false; });
+    return audio.play().then(() => {
+      playing = true;
+      setIcon(true);
+      syncMediaPlayback();
+      keepScreenAwake();
+      return true;
+    }).catch(() => {
+      playing = false;
+      setIcon(false);
+      syncMediaPlayback();
+      $("sub").textContent = "Нажми ещё раз, чтобы включить практику";
+      return false;
+    });
+  }
+  function pauseAudio() {
+    if (!audio) return;
+    audio.pause();
+    playing = false;
+    setIcon(false);
+    releaseWakeLock();
+    syncMediaPlayback();
+    savePosition(true);
+  }
+  function toggle() {
+    if (playing) { pauseAudio(); return Promise.resolve(false); }
+    return playAudio();
   }
 
   function renderDone() {
@@ -1117,7 +1252,19 @@
     if (event.key === "Escape" && !$("alarmGate").hidden) hideAlarmGate();
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) scheduleAlarm();
+    if (document.hidden) {
+      savePosition(true);
+      releaseWakeLock();
+    } else {
+      scheduleAlarm();
+      syncMediaPlayback();
+      syncMediaPosition();
+      if (playing) keepScreenAwake();
+    }
+  });
+  window.addEventListener("pagehide", () => {
+    savePosition(true);
+    releaseWakeLock();
   });
   syncAlarmUI();
   scheduleAlarm();
@@ -1171,7 +1318,10 @@
   }
 
   $("hello").textContent = hello();
-  setMode(autoMode(), true);
+  const savedPlayer = read(PLAYER_KEY, null);
+  const restoreMode = savedPlayer && VOICE[savedPlayer.mode] && Date.now() - savedPlayer.updatedAt <= 7 * 86400000;
+  setMode(restoreMode ? savedPlayer.mode : autoMode(), !restoreMode);
+  if (restoreMode) restorePlayer(savedPlayer);
   paint();
   setInterval(() => {
     $("hello").textContent = hello();
