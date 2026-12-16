@@ -824,9 +824,9 @@
   window.addEventListener("pointerup", () => { seekDragging = false; });
 
   /* Системный медиаплеер: звук идёт напрямую из HTMLAudioElement,
-     без Web Audio API, который мобильная ОС может усыпить вместе со страницей. */
+     без Web Audio API. Экран не удерживается и гаснет по системному таймеру. */
   const PLAYER_KEY = "chika_player_position_v1";
-  let wakeLock = null, lastPositionSave = 0;
+  let lastPositionSave = 0;
 
   function syncMediaPlayback() {
     if ("mediaSession" in navigator) {
@@ -878,20 +878,6 @@
     });
   }
 
-  async function keepScreenAwake() {
-    if (!("wakeLock" in navigator) || wakeLock || document.hidden || !playing) return;
-    try {
-      const lock = await navigator.wakeLock.request("screen");
-      if (!playing || document.hidden) { await lock.release(); return; }
-      wakeLock = lock;
-      lock.addEventListener("release", () => { if (wakeLock === lock) wakeLock = null; });
-    } catch (e) {}
-  }
-  function releaseWakeLock() {
-    const lock = wakeLock;
-    wakeLock = null;
-    if (lock) lock.release().catch(() => {});
-  }
   function savePosition(force) {
     if (!audio || !VOICE[mode]) return;
     const now = Date.now();
@@ -918,7 +904,6 @@
     audio = null;
     if (previous) { try { previous.pause(); } catch (e) {} }
     playing = false;
-    releaseWakeLock();
     syncMediaPlayback();
     seekDragging = false;
     pendingSeek = null;
@@ -985,13 +970,11 @@
       playing = true;
       setIcon(true);
       syncMediaPlayback();
-      keepScreenAwake();
     });
     a.addEventListener("pause", () => {
       if (a !== audio) return;
       playing = false;
       setIcon(false);
-      releaseWakeLock();
       syncMediaPlayback();
       savePosition(true);
     });
@@ -1000,7 +983,6 @@
       if (a !== audio) return;
       playing = false;
       setIcon(false);
-      releaseWakeLock();
       syncMediaPlayback();
       $("sub").textContent = "Не удалось загрузить практику. Проверь соединение и нажми ещё раз.";
     });
@@ -1008,7 +990,6 @@
       if (a !== audio) return;
       playing = false;
       setIcon(false);
-      releaseWakeLock();
       syncMediaPlayback();
       store(PLAYER_KEY, undefined);
       $("fill").style.width = "100%";
@@ -1026,7 +1007,6 @@
       playing = true;
       setIcon(true);
       syncMediaPlayback();
-      keepScreenAwake();
       return true;
     }).catch(() => {
       playing = false;
@@ -1041,7 +1021,6 @@
     audio.pause();
     playing = false;
     setIcon(false);
-    releaseWakeLock();
     syncMediaPlayback();
     savePosition(true);
   }
@@ -1254,17 +1233,14 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       savePosition(true);
-      releaseWakeLock();
     } else {
       scheduleAlarm();
       syncMediaPlayback();
       syncMediaPosition();
-      if (playing) keepScreenAwake();
     }
   });
   window.addEventListener("pagehide", () => {
     savePosition(true);
-    releaseWakeLock();
   });
   syncAlarmUI();
   scheduleAlarm();
