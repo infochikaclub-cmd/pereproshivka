@@ -1,4 +1,4 @@
-const CACHE = "chika-v60-screen-sleep";
+const CACHE = "chika-v61-morning-new-voice";
 const ASSETS = [
   "./",
   "./index.html",

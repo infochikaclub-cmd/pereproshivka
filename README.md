@@ -14,8 +14,8 @@ images/guides/         — вышитые иллюстрации для блок
 images/icons/          — вышитые значки практик
 icon-192.png          — иконка
 icon-512.png          — иконка
-audio/morning.mp3     — утро, 7:02
-audio/alarm_morning.mp3 — мягкое пробуждение: музыкальная минута + утро, 7:58
+audio/morning.mp3     — утро, 9:09
+audio/alarm_morning.mp3 — мягкое пробуждение: музыкальная минута + утро, 10:05
 audio/evening.mp3     — вечер, 8:10
 audio/radiance.mp3    — день, «Яркость на максимум», 9:14
 audio/energy.mp3      — «Собрать искру», 8:16
