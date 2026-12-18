@@ -269,6 +269,7 @@
     box-shadow:0 0 16px rgba(167,139,250,.18)}
   .setbtn:active{background:rgba(167,139,250,.16)}
   .setbtn small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+  .setbtn:link,.setbtn:visited{text-decoration:none}
   .setbtn .ico{color:var(--cyan);margin-right:8px}
   .panel .foot2{margin-top:16px;font-size:11px;color:#6f6488;line-height:1.6;text-align:center}
   .alarmForm{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
@@ -449,7 +450,8 @@
   </div>
   <button class="setbtn" id="shareBtn"><span><span class="ico">✧</span>Поделиться с подругой</span><small>отправить ссылку на практики</small></button>
   <div class="sharehint" id="shareHint2"></div>
-  <button class="setbtn" id="installBtn"><span><span class="ico">⇩</span>На экран телефона</span><small>Safari на iPhone · Chrome на Android</small></button>
+  <a class="setbtn" href="https://github.com/infochikaclub-cmd/pereproshivka/releases/download/android-v0.1.0/chika-nastroy-0.1.0.apk" download><span><span class="ico">⇩</span>Скачать приложение для Android</span><small>APK · автономная работа и аудио без интернета</small></a>
+  <button class="setbtn" id="installBtn"><span><span class="ico">⇩</span>На экран телефона</span><small>iPhone через Safari, без App Store · Android через Chrome</small></button>
   <div class="foot2">Утро 5:00–11:00 · День 11:00–18:00 · Вечер после 18:00<br>Режим выбирается сам, всегда можно вернуть «авто».</div>
 </div>
 
@@ -826,6 +828,7 @@
   /* Системный медиаплеер: звук идёт напрямую из HTMLAudioElement,
      без Web Audio API. Экран не удерживается и гаснет по системному таймеру. */
   const PLAYER_KEY = "chika_player_position_v1";
+  const AUTO_KEY = "chika_auto_mode_v1";
   const AUDIO_REVISIONS = {
     morning: "2026-12-17-morning-v3",
     alarm: "2026-12-17-morning-v3",
@@ -925,6 +928,7 @@
     reset();
     mode = m;
     isAuto = auto !== false;
+    store(AUTO_KEY, isAuto);
     const meta = META[m];
     const locked = !VOICE[m];
     $("seek").disabled = locked;
@@ -1305,8 +1309,10 @@
   const compatiblePlayer = savedPlayer && (!requiredAudioRevision || savedPlayer.audioRevision === requiredAudioRevision);
   if (savedPlayer && !compatiblePlayer) store(PLAYER_KEY, undefined);
   const restoreMode = compatiblePlayer && VOICE[savedPlayer.mode] && Date.now() - savedPlayer.updatedAt <= 7 * 86400000;
-  setMode(restoreMode ? savedPlayer.mode : autoMode(), !restoreMode);
-  if (restoreMode) restorePlayer(savedPlayer);
+  const autoPreference = read(AUTO_KEY, true) !== false;
+  const initialMode = autoPreference ? autoMode() : restoreMode ? savedPlayer.mode : autoMode();
+  setMode(initialMode, autoPreference);
+  if (restoreMode && initialMode === savedPlayer.mode) restorePlayer(savedPlayer);
   paint();
   setInterval(() => {
     $("hello").textContent = hello();

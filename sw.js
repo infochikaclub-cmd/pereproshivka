@@ -1,4 +1,4 @@
-const CACHE = "chika-v63-evening-new-voice";
+const CACHE = "chika-v65-android-download";
 const ASSETS = [
   "./",
   "./index.html",
