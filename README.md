@@ -16,7 +16,7 @@ icon-192.png          — иконка
 icon-512.png          — иконка
 audio/morning.mp3     — утро, 9:09
 audio/alarm_morning.mp3 — мягкое пробуждение: музыкальная минута + утро, 10:05
-audio/evening.mp3     — вечер, 8:10
+audio/evening.mp3     — вечер, 9:51
 audio/radiance.mp3    — день, «Яркость на максимум», 9:14
 audio/energy.mp3      — «Собрать искру», 8:16
 audio/era.mp3         — «Зажечь свою звезду», 6:08

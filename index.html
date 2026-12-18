@@ -483,7 +483,7 @@
   const META = {
     morning: { name: "Первый стежок", sub: "Проснись, настройся на день и начни его с себя.", dur: "09:09", total: 550 },
     alarm: { name: "Мягкое пробуждение", sub: "Сначала музыка, затем утренняя практика.", dur: "10:05", total: 606 },
-    evening: { name: "Вечерний узор", sub: "Отпусти день. Пусть обновление начнётся.", dur: "08:10", total: 490 },
+    evening: { name: "Вечерний узор", sub: "Отпусти день. Пусть обновление начнётся.", dur: "09:51", total: 592 },
     day: { name: "Яркость на максимум", sub: "Верни ощущение энергии, масштаба и права быть заметной.", dur: "09:14", total: 554 },
     reset: { name: "Перевести дух", sub: "Несколько минут среди дня, чтобы выдохнуть и снова услышать себя.", dur: "04:03", total: 243 },
     energy: { name: "Собрать искру", sub: "Верни свою энергию и соберись в своём центре.", dur: "08:16", total: 496 },
@@ -826,7 +826,11 @@
   /* Системный медиаплеер: звук идёт напрямую из HTMLAudioElement,
      без Web Audio API. Экран не удерживается и гаснет по системному таймеру. */
   const PLAYER_KEY = "chika_player_position_v1";
-  const AUDIO_REVISION = "2026-12-17-morning-v3";
+  const AUDIO_REVISIONS = {
+    morning: "2026-12-17-morning-v3",
+    alarm: "2026-12-17-morning-v3",
+    evening: "2026-12-18-evening-v2"
+  };
   let lastPositionSave = 0;
 
   function syncMediaPlayback() {
@@ -889,7 +893,7 @@
       position: audio.currentTime,
       duration: isFinite(audio.duration) ? audio.duration : META[mode].total,
       wasPlaying: playing && !audio.paused,
-      audioRevision: AUDIO_REVISION,
+      audioRevision: AUDIO_REVISIONS[mode] || "base",
       updatedAt: now
     });
   }
@@ -1297,9 +1301,8 @@
 
   $("hello").textContent = hello();
   const savedPlayer = read(PLAYER_KEY, null);
-  const compatiblePlayer = savedPlayer && (
-    (savedPlayer.mode !== "morning" && savedPlayer.mode !== "alarm") || savedPlayer.audioRevision === AUDIO_REVISION
-  );
+  const requiredAudioRevision = savedPlayer ? AUDIO_REVISIONS[savedPlayer.mode] : null;
+  const compatiblePlayer = savedPlayer && (!requiredAudioRevision || savedPlayer.audioRevision === requiredAudioRevision);
   if (savedPlayer && !compatiblePlayer) store(PLAYER_KEY, undefined);
   const restoreMode = compatiblePlayer && VOICE[savedPlayer.mode] && Date.now() - savedPlayer.updatedAt <= 7 * 86400000;
   setMode(restoreMode ? savedPlayer.mode : autoMode(), !restoreMode);
