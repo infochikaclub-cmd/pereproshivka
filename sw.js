@@ -1,4 +1,4 @@
-const CACHE = "chika-v69-will-icon-alpha";
+const CACHE = "chika-v70-will-icon-alpha-fix";
 const ASSETS = [
   "./",
   "./index.html",
