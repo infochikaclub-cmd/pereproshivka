@@ -419,6 +419,7 @@
 
   <div class="lib fadein">
     <div class="libtitle">Ещё стежки</div>
+    <button class="librow" data-mode="will"><span><b>Неприкосновенность</b><small>воля, тело, разум и потенциал — под защитой</small></span><span class="libplay"><img src="images/icons/will.webp" alt=""></span></button>
     <button class="librow" data-mode="day"><span><b>Яркость на максимум</b><small>энергия, масштаб и право быть заметной</small></span><span class="libplay"><img src="images/icons/radiance.webp" alt=""></span></button>
     <button class="librow" data-mode="era"><span><b>Зажечь свою звезду</b><small>настройся на свою новую эру</small></span><span class="libplay"><img src="images/icons/era.webp" alt=""></span></button>
     <button class="librow" data-mode="starport"><span><b>Зарядка от звёзд</b><small>поток света для очищения и наполнения</small></span><span class="libplay"><img src="images/icons/starport.webp" alt=""></span></button>
@@ -480,7 +481,8 @@
     cleanse: "audio/vygruzka_programm.mp3",
     forgive: "audio/proshchenie.mp3",
     era: "audio/era.mp3",
-    starport: "audio/starport.mp3"
+    starport: "audio/starport.mp3",
+    will: "audio/neprikosnovennost.mp3"
   };
   const META = {
     morning: { name: "Первый стежок", sub: "Проснись, настройся на день и начни его с себя.", dur: "09:09", total: 550 },
@@ -493,9 +495,10 @@
     cleanse: { name: "Распустить старый узор", sub: "Отпусти убеждения, которые больше тебе не нужны.", dur: "07:43", total: 463 },
     forgive: { name: "Чистое полотно", sub: "Отпусти вину и освободи место для нового.", dur: "04:06", total: 246 },
     era: { name: "Зажечь свою звезду", sub: "Вступи в самую сильную и удачную эру своей жизни.", dur: "06:08", total: 368 },
-    starport: { name: "Зарядка от звёзд", sub: "Поток света — для ощущения очищения, наполнения и внутреннего сияния.", dur: "05:57", total: 357 }
+    starport: { name: "Зарядка от звёзд", sub: "Поток света — для ощущения очищения, наполнения и внутреннего сияния.", dur: "05:57", total: 357 },
+    will: { name: "Неприкосновенность", sub: "Воля, тело, разум и потенциал — под защитой. Вернись на свою частоту.", dur: "06:18", total: 378 }
   };
-  const VOICE = { morning: true, alarm: true, day: true, reset: false, energy: true, evening: true, cord: false, cleanse: false, forgive: false, era: true, starport: true };
+  const VOICE = { morning: true, alarm: true, day: true, reset: false, energy: true, evening: true, cord: false, cleanse: false, forgive: false, era: true, starport: true , will: true };
   const practiceArt = (name, alt, caption) => ({ html: `<figure class="practiceArt">
     <div class="artFrame"><img src="images/guides/${name}.webp" width="1200" height="800" loading="lazy" decoding="async" alt="${alt}"></div>
     <figcaption>${caption}</figcaption>
@@ -833,6 +836,8 @@
     morning: "2026-12-17-morning-v3",
     alarm: "2026-12-17-morning-v3",
     evening: "2026-12-18-evening-v2"
+  ,
+    will: "2026-12-22-neprikosnovennost-v1"
   };
   let lastPositionSave = 0;
 

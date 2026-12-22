@@ -1,4 +1,4 @@
-const CACHE = "chika-v66-android-player-0-1-1";
+const CACHE = "chika-v67-neprikosnovennost";
 const ASSETS = [
   "./",
   "./index.html",
@@ -16,6 +16,8 @@ const ASSETS = [
   "./images/icons/radiance.webp",
   "./images/icons/era.webp",
   "./images/icons/starport.webp",
+  "./images/icons/will.webp",
+  "./audio/neprikosnovennost.mp3",
   "./images/icons/cord.webp",
   "./images/icons/cleanse.webp",
   "./images/icons/forgive.webp",
