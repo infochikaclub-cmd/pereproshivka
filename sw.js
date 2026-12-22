@@ -1,4 +1,4 @@
-const CACHE = "chika-v67-neprikosnovennost";
+const CACHE = "chika-v68-novaya-vetka";
 const ASSETS = [
   "./",
   "./index.html",
