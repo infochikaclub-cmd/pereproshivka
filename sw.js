@@ -1,4 +1,4 @@
-const CACHE = "chika-v70-will-icon-alpha-fix";
+const CACHE = "chika-v71-manual-morning-evening";
 const ASSETS = [
   "./",
   "./index.html",
@@ -17,6 +17,8 @@ const ASSETS = [
   "./images/icons/era.webp",
   "./images/icons/starport.webp",
   "./images/icons/will.webp",
+  "./images/icons/morning.webp",
+  "./images/icons/evening.webp",
   "./audio/neprikosnovennost.mp3",
   "./images/icons/cord.webp",
   "./images/icons/cleanse.webp",
